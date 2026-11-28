@@ -12,6 +12,8 @@ module Mml
           attribute :mathbackground, :string
           attribute :mathsize, :string
           attribute :mathvariant, :string
+          attribute :lspace, :string
+          attribute :rspace, :string
           attribute :mglyph_value, :mglyph, collection: true
           attribute :malignmark_value, :malignmark, collection: true
           attribute :lang, :string
@@ -26,6 +28,8 @@ module Mml
             map_attribute "mathbackground", to: :mathbackground
             map_attribute "mathsize", to: :mathsize
             map_attribute "mathvariant", to: :mathvariant
+            map_attribute "lspace", to: :lspace
+            map_attribute "rspace", to: :rspace
             map_attribute "xml:lang", to: :lang
             map_element "mglyph", to: :mglyph_value
             map_element "malignmark", to: :malignmark_value
