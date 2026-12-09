@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "lutaml-model", "~> 0.8.155"
+  spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency "moxml", "~> 0.6.1"
   spec.metadata["rubygems_mfa_required"] = "true"
 end
