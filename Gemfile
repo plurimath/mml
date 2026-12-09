@@ -4,7 +4,7 @@ source "https://rubygems.org"
 gemspec
 
 gem "canon"
-gem "lutaml-model", github: "lutaml/lutaml-model", branch: "main"
+gem "lutaml", github: "lutaml/lutaml", branch: "main"
 gem "nokogiri"
 gem "opal", "~> 1.8"
 gem "ox"
