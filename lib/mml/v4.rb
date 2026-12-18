@@ -210,233 +210,230 @@ module Mml
     autoload :Moment,       "mml/v4/statistics"
     autoload :Momentabout,  "mml/v4/statistics"
 
+    # Every model class this version registers with its Configuration, as
+    # [id, constant name] pairs in registration order. Single source of
+    # truth for the registration list.
+    MODEL_REGISTRATIONS = [
+      # Presentation element registrations
+      %i[a A],
+      %i[maction Maction],
+      %i[maligngroup Maligngroup],
+      %i[malignmark Malignmark],
+      %i[menclose Menclose],
+      %i[merror Merror],
+      %i[mfenced Mfenced],
+      %i[mfrac Mfrac],
+      %i[mfraction Mfraction],
+      %i[mglyph Mglyph],
+      %i[mi Mi],
+      %i[mlongdiv Mlongdiv],
+      %i[mn Mn],
+      %i[mo Mo],
+      %i[mover Mover],
+      %i[mpadded Mpadded],
+      %i[mphantom Mphantom],
+      %i[mprescripts Mprescripts],
+      %i[mroot Mroot],
+      %i[mrow Mrow],
+      %i[ms Ms],
+      %i[mscarries Mscarries],
+      %i[mscarry Mscarry],
+      %i[msgroup Msgroup],
+      %i[msline Msline],
+      %i[mspace Mspace],
+      %i[msqrt Msqrt],
+      %i[msrow Msrow],
+      %i[mstack Mstack],
+      %i[mstyle Mstyle],
+      %i[msub Msub],
+      %i[msubsup Msubsup],
+      %i[msup Msup],
+      %i[mtd Mtd],
+      %i[mtable Mtable],
+      %i[mtext Mtext],
+      %i[mtr Mtr],
+      %i[mlabeledtr Mlabeledtr],
+      %i[munder Munder],
+      %i[munderover Munderover],
+      %i[mmultiscripts Mmultiscripts],
+      %i[none None],
+      %i[semantics Semantics],
+      %i[math Math],
+      # Content element registrations
+      %i[annotation Annotation],
+      %i[annotation-xml AnnotationXml],
+      %i[apply Apply],
+      %i[cbytes Cbytes],
+      %i[cerror Cerror],
+      %i[ci Ci],
+      %i[cn Cn],
+      %i[cs Cs],
+      %i[csymbol Csymbol],
+      # Constructs (bvar, condition, interval, lambda, inverse, degree, piecewise, piece, otherwise, sep, bind)
+      %i[bvar Bvar],
+      %i[condition Condition],
+      %i[interval Interval],
+      %i[lambda Lambda],
+      %i[inverse Inverse],
+      %i[degree Degree],
+      %i[piecewise Piecewise],
+      %i[piece Piece],
+      %i[otherwise Otherwise],
+      %i[sep Sep],
+      %i[bind Bind],
+      # V2 compatibility (fn, reln, declare, share)
+      %i[fn Fn],
+      %i[reln Reln],
+      %i[declare Declare],
+      %i[share Share],
+      # Arith (22 classes)
+      %i[abs Abs],
+      %i[conjugate Conjugate],
+      %i[arg Arg],
+      %i[real Real],
+      %i[imaginary Imaginary],
+      %i[floor Floor],
+      %i[ceiling Ceiling],
+      %i[quotient Quotient],
+      %i[divide Divide],
+      %i[rem Rem],
+      %i[minus Minus],
+      %i[plus Plus],
+      %i[times Times],
+      %i[power Power],
+      %i[root Root],
+      %i[max Max],
+      %i[min Min],
+      %i[gcd Gcd],
+      %i[lcm Lcm],
+      %i[sum Sum],
+      %i[product Product],
+      %i[factorial Factorial],
+      # Logic (7)
+      %i[and And],
+      %i[or Or],
+      %i[xor Xor],
+      %i[not Not],
+      %i[implies Implies],
+      %i[forall Forall],
+      %i[exists Exists],
+      # Relations (8 - no Factorof)
+      %i[eq Eq],
+      %i[neq Neq],
+      %i[lt Lt],
+      %i[gt Gt],
+      %i[leq Leq],
+      %i[geq Geq],
+      %i[equivalent Equivalent],
+      %i[approx Approx],
+      %i[factorof Factorof],
+      # Sets (13 - uses List not Mlist)
+      %i[set Set],
+      %i[list List],
+      %i[union Union],
+      %i[intersect Intersect],
+      %i[in In],
+      %i[notin Notin],
+      %i[notsubset Notsubset],
+      %i[notprsubset Notprsubset],
+      %i[subset Subset],
+      %i[prsubset Prsubset],
+      %i[setdiff Setdiff],
+      %i[card Card],
+      %i[cartesianproduct Cartesianproduct],
+      # Calculus (5 - no Limit, Tendsto)
+      %i[diff Diff],
+      %i[partialdiff Partialdiff],
+      %i[int Int],
+      %i[limit Limit],
+      %i[lowlimit Lowlimit],
+      %i[tendsto Tendsto],
+      %i[uplimit Uplimit],
+      # Vector Calculus (4)
+      %i[divergence Divergence],
+      %i[grad Grad],
+      %i[curl Curl],
+      %i[laplacian Laplacian],
+      # Functions (5 + Domainofapplication)
+      %i[compose Compose],
+      %i[domain Domain],
+      %i[codomain Codomain],
+      %i[image Image],
+      %i[ident Ident],
+      %i[domainofapplication Domainofapplication],
+      # Elementary Functions (27 + Logbase)
+      %i[sin Sin],
+      %i[cos Cos],
+      %i[tan Tan],
+      %i[sec Sec],
+      %i[csc Csc],
+      %i[cot Cot],
+      %i[sinh Sinh],
+      %i[cosh Cosh],
+      %i[tanh Tanh],
+      %i[sech Sech],
+      %i[csch Csch],
+      %i[coth Coth],
+      %i[arcsin Arcsin],
+      %i[arccos Arccos],
+      %i[arctan Arctan],
+      %i[arcsec Arcsec],
+      %i[arccsc Arccsc],
+      %i[arccot Arccot],
+      %i[arcsinh Arcsinh],
+      %i[arccosh Arccosh],
+      %i[arctanh Arctanh],
+      %i[arcsech Arcsech],
+      %i[arccsch Arccsch],
+      %i[arccoth Arccoth],
+      %i[exp Exp],
+      %i[ln Ln],
+      %i[log Log],
+      %i[logbase Logbase],
+      # Constants (15 - uses True/False not Mtrue/Mfalse)
+      %i[integers Integers],
+      %i[reals Reals],
+      %i[rationals Rationals],
+      %i[naturalnumbers Naturalnumbers],
+      %i[complexes Complexes],
+      %i[primes Primes],
+      %i[exponentiale Exponentiale],
+      %i[imaginaryi Imaginaryi],
+      %i[notanumber Notanumber],
+      %i[true True],
+      %i[false False],
+      %i[emptyset Emptyset],
+      %i[pi Pi],
+      %i[eulergamma Eulergamma],
+      %i[infinity Infinity],
+      # Linear Algebra (9)
+      %i[vector Vector],
+      %i[matrix Matrix],
+      %i[matrixrow Matrixrow],
+      %i[determinant Determinant],
+      %i[transpose Transpose],
+      %i[selector Selector],
+      %i[vectorproduct Vectorproduct],
+      %i[scalarproduct Scalarproduct],
+      %i[outerproduct Outerproduct],
+      # Statistics (7)
+      %i[mean Mean],
+      %i[sdev Sdev],
+      %i[variance Variance],
+      %i[median Median],
+      %i[mode Mode],
+      %i[moment Moment],
+      %i[momentabout Momentabout],
+    ].freeze
+
     # Registers every element class with this version's Configuration.
     # Call it through register_models!, which runs it once per process.
-    def self.register_all_models # rubocop:disable Metrics/MethodLength,Metrics/AbcSize
-      # Presentation element registrations
-      Configuration.register_model(A,             id: :a)
-      Configuration.register_model(Maction,       id: :maction)
-      Configuration.register_model(Maligngroup,   id: :maligngroup)
-      Configuration.register_model(Malignmark,    id: :malignmark)
-      Configuration.register_model(Menclose,      id: :menclose)
-      Configuration.register_model(Merror,        id: :merror)
-      Configuration.register_model(Mfenced,      id: :mfenced)
-      Configuration.register_model(Mfrac,        id: :mfrac)
-      Configuration.register_model(Mfraction,    id: :mfraction)
-      Configuration.register_model(Mglyph,       id: :mglyph)
-      Configuration.register_model(Mi,            id: :mi)
-      Configuration.register_model(Mlongdiv,      id: :mlongdiv)
-      Configuration.register_model(Mn,            id: :mn)
-      Configuration.register_model(Mo,            id: :mo)
-      Configuration.register_model(Mover, id: :mover)
-      Configuration.register_model(Mpadded,       id: :mpadded)
-      Configuration.register_model(Mphantom,      id: :mphantom)
-      Configuration.register_model(Mprescripts,   id: :mprescripts)
-      Configuration.register_model(Mroot,         id: :mroot)
-      Configuration.register_model(Mrow,          id: :mrow)
-      Configuration.register_model(Ms,            id: :ms)
-      Configuration.register_model(Mscarries,     id: :mscarries)
-      Configuration.register_model(Mscarry,       id: :mscarry)
-      Configuration.register_model(Msgroup,       id: :msgroup)
-      Configuration.register_model(Msline,        id: :msline)
-      Configuration.register_model(Mspace,        id: :mspace)
-      Configuration.register_model(Msqrt,         id: :msqrt)
-      Configuration.register_model(Msrow,         id: :msrow)
-      Configuration.register_model(Mstack,        id: :mstack)
-      Configuration.register_model(Mstyle,        id: :mstyle)
-      Configuration.register_model(Msub,          id: :msub)
-      Configuration.register_model(Msubsup,       id: :msubsup)
-      Configuration.register_model(Msup,          id: :msup)
-      Configuration.register_model(Mtd,           id: :mtd)
-      Configuration.register_model(Mtable,        id: :mtable)
-      Configuration.register_model(Mtext,         id: :mtext)
-      Configuration.register_model(Mtr,           id: :mtr)
-      Configuration.register_model(Mlabeledtr,    id: :mlabeledtr)
-      Configuration.register_model(Munder,        id: :munder)
-      Configuration.register_model(Munderover,    id: :munderover)
-      Configuration.register_model(Mmultiscripts, id: :mmultiscripts)
-      Configuration.register_model(None, id: :none)
-      Configuration.register_model(Semantics, id: :semantics)
-      Configuration.register_model(Math,          id: :math)
-
-      # Content element registrations
-      Configuration.register_model(Annotation, id: :annotation)
-      Configuration.register_model(AnnotationXml, id: :"annotation-xml")
-      Configuration.register_model(Apply,         id: :apply)
-      Configuration.register_model(Cbytes, id: :cbytes)
-      Configuration.register_model(Cerror, id: :cerror)
-      Configuration.register_model(Ci, id: :ci)
-      Configuration.register_model(Cn, id: :cn)
-      Configuration.register_model(Cs, id: :cs)
-      Configuration.register_model(Csymbol, id: :csymbol)
-
-      # Constructs (bvar, condition, interval, lambda, inverse, degree, piecewise, piece, otherwise, sep, bind)
-      Configuration.register_model(Bvar, id: :bvar)
-      Configuration.register_model(Condition, id: :condition)
-      Configuration.register_model(Interval, id: :interval)
-      Configuration.register_model(Lambda, id: :lambda)
-      Configuration.register_model(Inverse, id: :inverse)
-      Configuration.register_model(Degree, id: :degree)
-      Configuration.register_model(Piecewise,     id: :piecewise)
-      Configuration.register_model(Piece,         id: :piece)
-      Configuration.register_model(Otherwise,     id: :otherwise)
-      Configuration.register_model(Sep,            id: :sep)
-      Configuration.register_model(Bind,           id: :bind)
-
-      # V2 compatibility (fn, reln, declare, share)
-      Configuration.register_model(Fn, id: :fn)
-      Configuration.register_model(Reln, id: :reln)
-      Configuration.register_model(Declare, id: :declare)
-      Configuration.register_model(Share, id: :share)
-
-      # Arith (22 classes)
-      Configuration.register_model(Abs,         id: :abs)
-      Configuration.register_model(Conjugate,   id: :conjugate)
-      Configuration.register_model(Arg,         id: :arg)
-      Configuration.register_model(Real,        id: :real)
-      Configuration.register_model(Imaginary,   id: :imaginary)
-      Configuration.register_model(Floor,       id: :floor)
-      Configuration.register_model(Ceiling,    id: :ceiling)
-      Configuration.register_model(Quotient,   id: :quotient)
-      Configuration.register_model(Divide,     id: :divide)
-      Configuration.register_model(Rem, id: :rem)
-      Configuration.register_model(Minus, id: :minus)
-      Configuration.register_model(Plus,        id: :plus)
-      Configuration.register_model(Times,       id: :times)
-      Configuration.register_model(Power,       id: :power)
-      Configuration.register_model(Root,        id: :root)
-      Configuration.register_model(Max,         id: :max)
-      Configuration.register_model(Min,         id: :min)
-      Configuration.register_model(Gcd,         id: :gcd)
-      Configuration.register_model(Lcm,         id: :lcm)
-      Configuration.register_model(Sum,         id: :sum)
-      Configuration.register_model(Product,     id: :product)
-      Configuration.register_model(Factorial,  id: :factorial)
-
-      # Logic (7)
-      Configuration.register_model(And,        id: :and)
-      Configuration.register_model(Or,         id: :or)
-      Configuration.register_model(Xor,        id: :xor)
-      Configuration.register_model(Not,        id: :not)
-      Configuration.register_model(Implies,    id: :implies)
-      Configuration.register_model(Forall,     id: :forall)
-      Configuration.register_model(Exists,     id: :exists)
-
-      # Relations (8 - no Factorof)
-      Configuration.register_model(Eq,          id: :eq)
-      Configuration.register_model(Neq,         id: :neq)
-      Configuration.register_model(Lt,          id: :lt)
-      Configuration.register_model(Gt,          id: :gt)
-      Configuration.register_model(Leq,         id: :leq)
-      Configuration.register_model(Geq,         id: :geq)
-      Configuration.register_model(Equivalent, id: :equivalent)
-      Configuration.register_model(Approx, id: :approx)
-      Configuration.register_model(Factorof, id: :factorof)
-
-      # Sets (13 - uses List not Mlist)
-      Configuration.register_model(Set, id: :set)
-      Configuration.register_model(List,             id: :list)
-      Configuration.register_model(Union,            id: :union)
-      Configuration.register_model(Intersect,        id: :intersect)
-      Configuration.register_model(In, id: :in)
-      Configuration.register_model(Notin, id: :notin)
-      Configuration.register_model(Notsubset,       id: :notsubset)
-      Configuration.register_model(Notprsubset,     id: :notprsubset)
-      Configuration.register_model(Subset,            id: :subset)
-      Configuration.register_model(Prsubset,          id: :prsubset)
-      Configuration.register_model(Setdiff, id: :setdiff)
-      Configuration.register_model(Card, id: :card)
-      Configuration.register_model(Cartesianproduct, id: :cartesianproduct)
-
-      # Calculus (5 - no Limit, Tendsto)
-      Configuration.register_model(Diff,         id: :diff)
-      Configuration.register_model(Partialdiff,  id: :partialdiff)
-      Configuration.register_model(Int, id: :int)
-      Configuration.register_model(Limit, id: :limit)
-      Configuration.register_model(Lowlimit, id: :lowlimit)
-      Configuration.register_model(Tendsto, id: :tendsto)
-      Configuration.register_model(Uplimit, id: :uplimit)
-
-      # Vector Calculus (4)
-      Configuration.register_model(Divergence, id: :divergence)
-      Configuration.register_model(Grad, id: :grad)
-      Configuration.register_model(Curl,         id: :curl)
-      Configuration.register_model(Laplacian,    id: :laplacian)
-
-      # Functions (5 + Domainofapplication)
-      Configuration.register_model(Compose,           id: :compose)
-      Configuration.register_model(Domain,            id: :domain)
-      Configuration.register_model(Codomain,          id: :codomain)
-      Configuration.register_model(Image,             id: :image)
-      Configuration.register_model(Ident,             id: :ident)
-      Configuration.register_model(Domainofapplication, id: :domainofapplication)
-
-      # Elementary Functions (27 + Logbase)
-      Configuration.register_model(Sin,       id: :sin)
-      Configuration.register_model(Cos,       id: :cos)
-      Configuration.register_model(Tan,       id: :tan)
-      Configuration.register_model(Sec,       id: :sec)
-      Configuration.register_model(Csc,       id: :csc)
-      Configuration.register_model(Cot,       id: :cot)
-      Configuration.register_model(Sinh,       id: :sinh)
-      Configuration.register_model(Cosh,       id: :cosh)
-      Configuration.register_model(Tanh,       id: :tanh)
-      Configuration.register_model(Sech,       id: :sech)
-      Configuration.register_model(Csch,       id: :csch)
-      Configuration.register_model(Coth,       id: :coth)
-      Configuration.register_model(Arcsin,     id: :arcsin)
-      Configuration.register_model(Arccos,     id: :arccos)
-      Configuration.register_model(Arctan,     id: :arctan)
-      Configuration.register_model(Arcsec,     id: :arcsec)
-      Configuration.register_model(Arccsc,     id: :arccsc)
-      Configuration.register_model(Arccot,     id: :arccot)
-      Configuration.register_model(Arcsinh,   id: :arcsinh)
-      Configuration.register_model(Arccosh,   id: :arccosh)
-      Configuration.register_model(Arctanh,   id: :arctanh)
-      Configuration.register_model(Arcsech,   id: :arcsech)
-      Configuration.register_model(Arccsch,   id: :arccsch)
-      Configuration.register_model(Arccoth,   id: :arccoth)
-      Configuration.register_model(Exp,       id: :exp)
-      Configuration.register_model(Ln,         id: :ln)
-      Configuration.register_model(Log,        id: :log)
-      Configuration.register_model(Logbase,    id: :logbase)
-
-      # Constants (15 - uses True/False not Mtrue/Mfalse)
-      Configuration.register_model(Integers,       id: :integers)
-      Configuration.register_model(Reals,           id: :reals)
-      Configuration.register_model(Rationals,       id: :rationals)
-      Configuration.register_model(Naturalnumbers,  id: :naturalnumbers)
-      Configuration.register_model(Complexes,       id: :complexes)
-      Configuration.register_model(Primes,          id: :primes)
-      Configuration.register_model(Exponentiale, id: :exponentiale)
-      Configuration.register_model(Imaginaryi, id: :imaginaryi)
-      Configuration.register_model(Notanumber, id: :notanumber)
-      Configuration.register_model(True, id: :true) # rubocop:disable Lint/BooleanSymbol
-      Configuration.register_model(False, id: :false) # rubocop:disable Lint/BooleanSymbol
-      Configuration.register_model(Emptyset, id: :emptyset)
-      Configuration.register_model(Pi, id: :pi)
-      Configuration.register_model(Eulergamma, id: :eulergamma)
-      Configuration.register_model(Infinity, id: :infinity)
-
-      # Linear Algebra (9)
-      Configuration.register_model(Vector, id: :vector)
-      Configuration.register_model(Matrix,          id: :matrix)
-      Configuration.register_model(Matrixrow,       id: :matrixrow)
-      Configuration.register_model(Determinant,     id: :determinant)
-      Configuration.register_model(Transpose,       id: :transpose)
-      Configuration.register_model(Selector,        id: :selector)
-      Configuration.register_model(Vectorproduct,   id: :vectorproduct)
-      Configuration.register_model(Scalarproduct,   id: :scalarproduct)
-      Configuration.register_model(Outerproduct,    id: :outerproduct)
-
-      # Statistics (7)
-      Configuration.register_model(Mean,         id: :mean)
-      Configuration.register_model(Sdev,         id: :sdev)
-      Configuration.register_model(Variance,     id: :variance)
-      Configuration.register_model(Median,       id: :median)
-      Configuration.register_model(Mode,         id: :mode)
-      Configuration.register_model(Moment,       id: :moment)
-      Configuration.register_model(Momentabout,  id: :momentabout)
+    def self.register_all_models
+      DefinitionTimeTypes.with_element_placeholders(MODEL_REGISTRATIONS.map(&:first)) do
+        MODEL_REGISTRATIONS.each do |id, constant_name|
+          Configuration.register_model(const_get(constant_name, false), id: id)
+        end
+      end
     end
 
     # During an Opal boot, lib/mml/opal.rb calls this after its last require.
