@@ -23,6 +23,7 @@ require "mml/portable"
 require "mml/namespace"
 require "mml/context_options"
 require "mml/context_configuration"
+require "mml/definition_time_types"
 require "mml/versioned_parser"
 
 require "mml/base"

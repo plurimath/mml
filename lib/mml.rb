@@ -37,6 +37,7 @@ module Mml
   autoload :CommonElements, "mml/common_elements"
   autoload :ContextOptions, "mml/context_options"
   autoload :ContextConfiguration, "mml/context_configuration"
+  autoload :DefinitionTimeTypes, "mml/definition_time_types"
   autoload :VersionedParser, "mml/versioned_parser"
   autoload :Base, "mml/base"
   autoload :V2, "mml/v2"
