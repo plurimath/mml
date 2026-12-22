@@ -663,6 +663,8 @@ https://github.com/lutaml/lutaml-model-js[lutaml-model-js].
 bytes for a compatible target importer or generator. The shipped MathML 3 and 4
 graphs contain 194 and 195 models. Their producer, source revision and pinned
 upstream LML candidate are recorded in `model/portable/manifest.json`.
+`source_version` is the gem version at which the graphs last changed; a
+version-only release keeps the committed value.
 Portable bundle generation currently uses an open upstream candidate; the
 ordinary Ruby parser dependency range is unchanged.
 

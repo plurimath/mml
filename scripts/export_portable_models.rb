@@ -63,4 +63,22 @@ manifest = {
   }
   puts "MathML #{version}: #{manifest['versions'][version.to_s]['models']} models, #{bundle.checksum}"
 end
+
+# source_version records the gem version at which the model graphs last
+# changed, not the release that regenerated them. Keep the committed value
+# while the graphs are unchanged so a release-only version bump produces no
+# manifest diff.
+begin
+  previous_path = File.join(ROOT, "model/portable/manifest.json")
+  if File.file?(previous_path)
+    previous = JSON.parse(File.read(previous_path))
+    without_version = ->(hash) { hash.except("source_version") }
+    if previous.is_a?(Hash) && previous["source_version"].is_a?(String) &&
+        without_version.call(previous) == without_version.call(manifest)
+      manifest["source_version"] = previous["source_version"]
+    end
+  end
+rescue JSON::ParserError
+  nil
+end
 File.write(File.join(output, "manifest.json"), "#{JSON.pretty_generate(manifest)}\n")
