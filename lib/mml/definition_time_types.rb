@@ -66,6 +66,7 @@ module Mml
         # A materialize: true lookup during the block could have cached the
         # placeholder; drop those entries together with the placeholders.
         Lutaml::Model::GlobalContext.resolver.clear_cache(context.id)
+        Lutaml::Model::GlobalContext.publish_snapshot!
       end
     end
 
