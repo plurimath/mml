@@ -57,6 +57,37 @@ RSpec.describe Mml::DefinitionTimeTypes do
         Lutaml::Model::GlobalContext.resolver.resolvable?(:mrow, default_context),
       ).to be(false)
     end
+
+    context "when lutaml defines GlobalContext.publish_snapshot!" do
+      it "republishes the snapshot after removing the placeholders" do
+        global_context = Lutaml::Model::GlobalContext
+        allow(global_context).to receive(:respond_to?).and_call_original
+        allow(global_context).to receive(:respond_to?)
+          .with(:publish_snapshot!).and_return(true)
+        allow(global_context).to receive(:publish_snapshot!) do
+          expect(default_registry.registered?(:mi)).to be(false)
+        end
+
+        described_class.with_element_placeholders([:mi]) { nil }
+
+        expect(global_context).to have_received(:publish_snapshot!).once
+      end
+    end
+
+    context "when lutaml does not define GlobalContext.publish_snapshot!" do
+      it "removes the placeholders without raising" do
+        allow(Lutaml::Model::GlobalContext).to receive(:respond_to?)
+          .and_call_original
+        allow(Lutaml::Model::GlobalContext).to receive(:respond_to?)
+          .with(:publish_snapshot!).and_return(false)
+
+        expect do
+          described_class.with_element_placeholders([:mi]) { nil }
+        end.not_to raise_error
+
+        expect(default_registry.registered?(:mi)).to be(false)
+      end
+    end
   end
 
   describe "loading the version models" do
