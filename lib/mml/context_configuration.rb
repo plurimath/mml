@@ -43,19 +43,21 @@ module Mml
       registered_models[normalized_id] = klass
       (context || populate_base_context).registry.register(normalized_id, klass)
       clear_cache(klass)
+      Context.publish_snapshot!
       klass
     end
 
     def register
       Mml::ContextOptions.warn_register_deprecation("#{name}.register")
-      @deprecated_register_context_id || context_id
+      deprecated_register_context_id || context_id
     end
 
     def register=(value)
       Mml::ContextOptions.warn_register_deprecation("#{name}.register=")
-      @deprecated_register_context_id =
-        Mml::ContextOptions.normalize_context_reference(value)
-      create_context(id: @deprecated_register_context_id) unless Lutaml::Model::GlobalContext.context(@deprecated_register_context_id)
+      id = Mml::ContextOptions.normalize_context_reference(value)
+      Context.current.state(self)[:deprecated_register_context_id] = id
+      Context.publish_snapshot!
+      create_context(id: id) unless Lutaml::Model::GlobalContext.context(id)
     end
 
     def adapter
@@ -80,7 +82,8 @@ module Mml
         { from_type: from_type, to_type: to_type }
       end
       create_context(id: :custom_models, substitutions: substitutions)
-      @default_context_id = :custom_models
+      Context.current.state(self)[:default_context_id] = :custom_models
+      Context.publish_snapshot!
     end
 
     def custom_models
@@ -88,11 +91,12 @@ module Mml
     end
 
     def default_context_id
-      @default_context_id || context_id
+      Context.current.state(self)[:default_context_id] || context_id
     end
 
     def clear_custom_models
-      @default_context_id = nil
+      Context.current.state(self)[:default_context_id] = nil
+      Context.publish_snapshot!
     end
 
     private
@@ -137,7 +141,11 @@ module Mml
     end
 
     def registered_models
-      @registered_models ||= {}
+      Context.current.state(self)[:registered_models] ||= {}
+    end
+
+    def deprecated_register_context_id
+      Context.current.state(self)[:deprecated_register_context_id]
     end
 
     def clear_cache(klass)
