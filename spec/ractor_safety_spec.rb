@@ -31,4 +31,30 @@ RSpec.describe "Ractor safety" do
 
     expect(actual).to eq([expected.class.name, expected.to_xml])
   end
+
+  it "scopes Context.with and restores the previous context" do
+    other = Mml::Context.new
+    scoped = Mml::Context.with(other) { Mml::Context.current }
+
+    expect([scoped, Mml::Context.current])
+      .to eq([other, Mml::Context.default])
+  end
+
+  it "seeds a worker Context with the published registrations" do
+    actual = ractor_value(Ractor.new do
+      [
+        Mml::Context.current.state(Mml::V4::Configuration)[:registered_models].size,
+        Mml::Context.current.state(Mml::V4)[:models_registered],
+      ]
+    end)
+
+    expect(actual[0]).to be > 0
+    expect(actual[1]).to be(true)
+  end
+
+  it "keeps thread-local state to the Context's own scope" do
+    Mml.parse('<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>', version: 4)
+
+    expect(Thread.current.keys.grep(/mml/)).to be_empty
+  end
 end

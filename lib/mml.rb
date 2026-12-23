@@ -35,6 +35,7 @@ module Mml
   autoload :Namespace, "mml/namespace"
   autoload :Portable, "mml/portable"
   autoload :CommonElements, "mml/common_elements"
+  autoload :Context, "mml/context"
   autoload :ContextOptions, "mml/context_options"
   autoload :ContextConfiguration, "mml/context_configuration"
   autoload :DefinitionTimeTypes, "mml/definition_time_types"

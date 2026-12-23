@@ -9,10 +9,12 @@ module Mml
     # Runs each version's register_all_models once per process, across threads.
     def register_models!
       with_registration_lock do
-        next if @models_registered
+        state = Context.current.state(self)
+        next if state[:models_registered]
 
         register_all_models
-        @models_registered = true
+        state[:models_registered] = true
+        Context.publish_snapshot!
       end
     end
 
