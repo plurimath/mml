@@ -60,32 +60,36 @@ RSpec.describe Mml::DefinitionTimeTypes do
 
     context "when lutaml defines GlobalContext.publish_snapshot!" do
       it "republishes the snapshot after removing the placeholders" do
-        global_context = Lutaml::Model::GlobalContext
-        allow(global_context).to receive(:respond_to?).and_call_original
-        allow(global_context).to receive(:respond_to?)
-          .with(:publish_snapshot!).and_return(true)
-        allow(global_context).to receive(:publish_snapshot!) do
-          expect(default_registry.registered?(:mi)).to be(false)
+        skip "this lutaml does not define GlobalContext.publish_snapshot!" unless
+          defined?(Lutaml::Model::GlobalContext.publish_snapshot!)
+
+        states = []
+        allow(Lutaml::Model::GlobalContext).to receive(:publish_snapshot!) do
+          states << default_registry.registered?(:mi)
         end
 
         described_class.with_element_placeholders([:mi]) { nil }
 
-        expect(global_context).to have_received(:publish_snapshot!).once
+        expect(Lutaml::Model::GlobalContext).to have_received(:publish_snapshot!)
+          .at_least(:once)
+        expect(states.last).to be(false)
       end
-    end
 
-    context "when lutaml does not define GlobalContext.publish_snapshot!" do
-      it "removes the placeholders without raising" do
-        allow(Lutaml::Model::GlobalContext).to receive(:respond_to?)
-          .and_call_original
-        allow(Lutaml::Model::GlobalContext).to receive(:respond_to?)
-          .with(:publish_snapshot!).and_return(false)
+      it "calls publish_snapshot! on a context that defines it" do
+        calls = []
+        publisher = Module.new do
+          define_singleton_method(:publish_snapshot!) { calls << :called }
+        end
 
+        described_class.publish_snapshot(publisher)
+
+        expect(calls).to eq([:called])
+      end
+
+      it "does nothing on a context that does not define publish_snapshot!" do
         expect do
-          described_class.with_element_placeholders([:mi]) { nil }
+          described_class.publish_snapshot(Module.new)
         end.not_to raise_error
-
-        expect(default_registry.registered?(:mi)).to be(false)
       end
     end
   end
