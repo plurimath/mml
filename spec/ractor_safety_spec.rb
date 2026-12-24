@@ -58,4 +58,40 @@ RSpec.describe "Ractor safety" do
 
     expect(Thread.current.keys.grep(/mml/)).to be_empty
   end
+
+  it "shares the version registration tables as read-only content" do
+    versions = [Mml::V2, Mml::V3, Mml::V4]
+    expected = versions.map { |version| version::MODEL_REGISTRATIONS.size }
+
+    actual = ractor_value(Ractor.new(versions) do |loaded|
+      loaded.map { |version| version::MODEL_REGISTRATIONS.size }
+    end)
+
+    expect(actual).to eq(expected)
+  end
+
+  def unresolved_autoloads(root)
+    unresolved = []
+    visited = {}
+    walk = lambda do |mod|
+      next if visited.key?(mod)
+
+      visited[mod] = true
+      mod.constants(false).sort.each do |name|
+        value = begin
+          mod.const_get(name, false)
+        rescue NameError, LoadError => e
+          unresolved << "#{mod}::#{name} (#{e.class})"
+          next
+        end
+        walk.call(value) if value.is_a?(Module) && value.name.to_s.start_with?("Mml::")
+      end
+    end
+    walk.call(root)
+    unresolved
+  end
+
+  it "resolves every autoload entry to the constant it names" do
+    expect(unresolved_autoloads(Mml)).to be_empty
+  end
 end

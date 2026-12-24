@@ -9,7 +9,7 @@ module Mml
   module Portable
     class ArtifactError < Mml::Error; end
 
-    DIRECTORY = File.expand_path("../../model/portable", __dir__)
+    DIRECTORY = File.expand_path("../../model/portable", __dir__).freeze
     FORMAT = "mml-portable-models/1"
 
     module_function

@@ -52,6 +52,11 @@ module Mml
         nil
       end
 
+      # Deep-freezes +value+ so that it can be read from non-main Ractors.
+      def share(value)
+        defined?(Ractor) ? Ractor.make_shareable(value) : value
+      end
+
       def snapshot
         @snapshot
       end

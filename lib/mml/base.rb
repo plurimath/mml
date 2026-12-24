@@ -56,7 +56,5 @@ module Mml
              "#{__dir__}/base/deprecated_font_attributes"
     autoload :V3Only, "#{__dir__}/base/v3_only"
     autoload :Content, "#{__dir__}/base/content_loader"
-    autoload :Declare, "#{__dir__}/base/content/declare"
-    autoload :Share, "#{__dir__}/base/content/share"
   end
 end

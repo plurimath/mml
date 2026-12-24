@@ -64,8 +64,6 @@ module Mml
       autoload :Forall, "#{__dir__}/content/logic"
       autoload :Exists, "#{__dir__}/content/logic"
 
-      # Relations (all defined in relations.rb)
-      autoload :Relations, "#{__dir__}/content/relations"
       autoload :Eq, "#{__dir__}/content/relations"
       autoload :Neq, "#{__dir__}/content/relations"
       autoload :Lt, "#{__dir__}/content/relations"
@@ -145,8 +143,6 @@ module Mml
       autoload :Arccsch, "#{__dir__}/content/elementary_functions"
       autoload :Arcsech, "#{__dir__}/content/elementary_functions"
 
-      # Constants (all defined in constants.rb)
-      autoload :Constants, "#{__dir__}/content/constants"
       autoload :Naturalnumbers, "#{__dir__}/content/constants"
       autoload :Primes, "#{__dir__}/content/constants"
       autoload :Integers, "#{__dir__}/content/constants"
