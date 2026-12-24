@@ -240,7 +240,7 @@ module Mml
     # Every model class this version registers with its Configuration, as
     # [id, constant name] pairs in registration order. Single source of
     # truth for the registration list.
-    MODEL_REGISTRATIONS = [
+    MODEL_REGISTRATIONS = Context.share([
       # Presentation element registrations
       %i[maction Maction],
       %i[maligngroup Maligngroup],
@@ -448,7 +448,7 @@ module Mml
       %i[mode Mode],
       %i[moment Moment],
       %i[momentabout Momentabout],
-    ].freeze
+    ])
 
     # Registers every element class with this version's Configuration.
     # Call it through register_models!, which runs it once per process.
