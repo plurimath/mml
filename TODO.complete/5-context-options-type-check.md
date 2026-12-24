@@ -8,12 +8,12 @@ design the type hierarchy so the check isn't needed.
 any object that exposes an `id`. The actual types that can reach this code are:
 - `Symbol` — handled earlier
 - `String` — handled earlier
-- `Lutaml::Model::TypeContext` (lutaml-model) — has `attr_reader :id`
-- `Lutaml::Model::Register` (lutaml-model) — has `attr_reader :id`
+- `Lutaml::Model::TypeContext` (lutaml) — has `attr_reader :id`
+- `Lutaml::Model::Register` (lutaml) — has `attr_reader :id`
 
 ## Scope
 - Replace the `respond_to?` branch with explicit `is_a?` checks against the
-  two known lutaml-model classes.
+  two known lutaml classes.
 - Keep the `ArgumentError` fallback for unknown types — preserves
   fail-fast behavior.
 

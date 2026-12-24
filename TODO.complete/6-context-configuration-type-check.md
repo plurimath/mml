@@ -8,7 +8,7 @@ Global rule: never use `respond_to?` for type checking.
 
 Every class registered via `Configuration.register_model` inherits from
 `Lutaml::Model::Serializable`, which defines `clear_cache` as a class method
-(see lutaml-model `lib/lutaml/model/serialize/initialization.rb:180`).
+(see lutaml `lib/lutaml/model/serialize/initialization.rb:180`).
 
 ## Scope
 - Replace the `respond_to?` guard with an explicit type check:

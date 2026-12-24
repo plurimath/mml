@@ -1,7 +1,7 @@
 // Runtime smoke test for the Opal build of mml under Node.
 //
 // Usage, from a directory whose node_modules has @lutaml/opal-runtime and
-// an @lutaml/lutaml-model built from a lutaml-model compatible with this
+// an @lutaml/lutaml-model built from a lutaml compatible with this
 // gem's dependency:
 //   bundle exec ruby spec/opal/build_smoke.rb /path/to/mml-opal.js
 //   node /path/to/mml/spec/opal/smoke.js /path/to/mml-opal.js

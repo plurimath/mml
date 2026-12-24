@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 # Compiles lib/mml/opal.rb with Opal into the file named by ARGV[0], for
-# spec/opal/smoke.js. lutaml-model, moxml and oga are stubbed: at runtime
+# spec/opal/smoke.js. lutaml, moxml and oga are stubbed: at runtime
 # they come from the @lutaml/lutaml-model npm package, loaded first, as in
-# plurimath/mml-js. ox and nokogiri are MRI-only XML adapters.
+# plurimath/mml-js. nokogiri is an MRI-only XML adapter.
 
 require "opal"
 require "opal/builder"
@@ -17,7 +17,6 @@ STUBS = %w[
   lutaml/model/toml
   lutaml/model/type
   lutaml/model/serialize
-  ox
   nokogiri
   oga
   moxml

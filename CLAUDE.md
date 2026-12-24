@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-`mml` is a Ruby gem that provides MathML 2, MathML 3, and MathML 4 XML parsing and serialization. It maps MathML elements into Ruby model classes using the `lutaml-model` framework. Part of the [Plurimath](https://github.com/plurimath/mml) ecosystem.
+`mml` is a Ruby gem that provides MathML 2, MathML 3, and MathML 4 XML parsing and serialization. It maps MathML elements into Ruby model classes using the `lutaml` framework. Part of the [Plurimath](https://github.com/plurimath/mml) ecosystem.
 
 ## Commands
 
@@ -57,7 +57,7 @@ This is the most important decision when adding or editing an element. Pick base
 | True mixed `(#PCDATA \| mglyph \| malignmark)*`   | `mixed_content` + `map_content`      | `Mi`, `Mn`, `Mo`, `Ms`, `Mtext`|
 | Element-only (`ImpliedMrow`, `<xs:sequence>`, etc.) | `ordered`                          | `Msub`, `Mfrac`, `Mrow`, `Math`, `Munder`, `Mfenced`, `Msgroup`, … |
 
-**Why this matters:** lutaml-model's `each_mixed_content` iteration exposes all children to consumers (Plurimath's translator does positional indexing like `children[0]`, `children[1]` for `msub`/`mfrac`/etc.).
+**Why this matters:** lutaml's `each_mixed_content` iteration exposes all children to consumers (Plurimath's translator does positional indexing like `children[0]`, `children[1]` for `msub`/`mfrac`/etc.).
 - Under `mixed_content`, whitespace between elements is yielded as a String child, shifting positional indices.
 - Under `ordered`, whitespace-only text nodes are skipped — only elements and non-whitespace text are yielded.
 
@@ -125,7 +125,7 @@ Specs use `canon`'s `be_xml_equivalent_to` matcher with the `:spec_friendly` pro
 
 ## Key Dependencies
 
-- `lutaml-model` (~> 0.8.0) — data mapper framework; all element classes inherit from `Lutaml::Model::Serializable`
+- `lutaml` (~> 0.12.0) — data mapper framework; all element classes inherit from `Lutaml::Model::Serializable`
 - `moxml` — XML parsing backbone (adapter selected via `Lutaml::Model::Config`)
 - `canon` — XML comparison for specs
 

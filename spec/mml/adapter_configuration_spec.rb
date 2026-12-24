@@ -17,14 +17,14 @@ RSpec.describe "MML adapter configuration and namespace injection" do
       original = Lutaml::Model::Config.xml_adapter_type
       Lutaml::Model::Config.xml_adapter_type = :nokogiri
       expect(Mml.default_adapter).to eq(:nokogiri)
-      Lutaml::Model::Config.xml_adapter_type = :ox
-      expect(Mml.default_adapter).to eq(:ox)
+      Lutaml::Model::Config.xml_adapter_type = :leptris
+      expect(Mml.default_adapter).to eq(:leptris)
     ensure
       Lutaml::Model::Config.xml_adapter_type = original
     end
 
     it "does not set Moxml::Config.default_adapter at class load time" do
-      # Moxml::Config.default_adapter should NOT be forced to :ox by MML
+      # Moxml::Config.default_adapter should NOT be forced to :nokogiri by MML
       # It should be whatever the host application configured
       expect(Mml.default_adapter).to eq(Lutaml::Model::Config.xml_adapter_type)
       # Verify the adapter is configurable (not hardcoded)

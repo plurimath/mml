@@ -6,7 +6,7 @@ require "mml/v2"
 # rubocop:disable-next RSpec/SpecFilePathFormat
 RSpec.describe Mml do
   # Every class inheriting from Lutaml::Model::Serializable in a version
-  # namespace must define lutaml_default_register so that lutaml-model
+  # namespace must define lutaml_default_register so that lutaml
   # resolves types (like :mglyph) in the correct versioned context.
   # Missing this method causes UnknownTypeError during from_xml parsing.
   shared_examples "lutaml_default_register coverage" do |mod, expected|
@@ -36,7 +36,7 @@ RSpec.describe Mml do
   # Integration: parsing <mi> containing <mglyph> is the scenario that
   # triggers UnknownTypeError when lutaml_default_register is missing.
   # Mi declares `attribute :mglyph_value, :mglyph` and `map_element "mglyph"`,
-  # so lutaml-model must resolve the :mglyph type in the versioned register.
+  # so lutaml must resolve the :mglyph type in the versioned register.
   [
     ["V4", Mml::V4],
     ["V3", Mml::V3],
