@@ -2,6 +2,7 @@
 
 require_relative "spec_helper"
 
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe "Ractor safety" do
   def ractor_value(ractor)
     ractor.respond_to?(:value) ? ractor.value : ractor.take
@@ -20,8 +21,8 @@ RSpec.describe "Ractor safety" do
   end
 
   it "parses MathML in a worker Ractor" do
-    xml = '<math xmlns="http://www.w3.org/1998/Math/MathML">' \
-          '<mfrac><mi>a</mi><mi>b</mi></mfrac></math>'
+    xml = "<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" \
+          "<mfrac><mi>a</mi><mi>b</mi></mfrac></math>"
     expected = Mml.parse(xml, version: 4)
 
     actual = ractor_value(Ractor.new(xml) do |input|
