@@ -71,12 +71,11 @@ module Mml
     end
 
     # Republishes the global context snapshot so worker Ractors see the
-    # default context without the placeholders. Released lutaml (0.12.x)
-    # does not define GlobalContext.publish_snapshot! yet; there is no
+    # default context without the placeholders. Older lutaml (before
+    # 0.12.36) does not define GlobalContext.publish_snapshot!; there is no
     # snapshot to refresh then, so the call is skipped.
-    def publish_snapshot
-      global_context = Lutaml::Model::GlobalContext
-      return unless global_context.respond_to?(:publish_snapshot!)
+    def publish_snapshot(global_context = Lutaml::Model::GlobalContext)
+      return unless defined?(global_context.publish_snapshot!)
 
       global_context.publish_snapshot!
     end
