@@ -5,15 +5,11 @@ require "spec_helper"
 # rubocop:disable-next RSpec/DescribeClass
 RSpec.describe "MML adapter configuration and namespace injection" do
   describe "adapter delegation" do
-    it "delegates to Lutaml::Model::Config for adapter on CRuby" do
-      skip("Opal uses Oga always") if RUBY_ENGINE == "opal"
-
+    it "delegates to Lutaml::Model::Config for adapter" do
       expect(Mml.default_adapter).to eq(Lutaml::Model::Config.xml_adapter_type)
     end
 
     it "reflects adapter changes made via Lutaml::Model::Config" do
-      skip("Opal uses Oga always") if RUBY_ENGINE == "opal"
-
       original = Lutaml::Model::Config.xml_adapter_type
       Lutaml::Model::Config.xml_adapter_type = :nokogiri
       expect(Mml.default_adapter).to eq(:nokogiri)

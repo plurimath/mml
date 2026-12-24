@@ -14,7 +14,7 @@ module Mml
   class Context
     SCOPE_KEY = :mml_context_scope
     DEFAULT_KEY = :mml_default_context
-    DEFAULT_LOCK = Mutex.new unless RUBY_ENGINE == "opal"
+    DEFAULT_LOCK = Mutex.new
 
     class << self
       # The Context in effect: the innermost Context.with binding, else the
@@ -40,7 +40,7 @@ module Mml
       end
 
       def main_ractor?
-        RUBY_ENGINE == "opal" || !defined?(Ractor) || Ractor.current == Ractor.main
+        !defined?(Ractor) || Ractor.current == Ractor.main
       end
 
       # Explicitly useful and safe sharing: the main Ractor's registries
@@ -65,14 +65,12 @@ module Mml
       private
 
       def with_default_lock(&block)
-        return yield if RUBY_ENGINE == "opal"
-
         DEFAULT_LOCK.synchronize(&block)
       end
     end
 
     def initialize
-      @lock = Mutex.new unless RUBY_ENGINE == "opal"
+      @lock = Mutex.new
       @states = {}.compare_by_identity
     end
 

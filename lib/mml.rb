@@ -9,27 +9,12 @@ module Mml
   UNSPECIFIED_CONTEXT = Object.new.freeze
 
   # Returns the appropriate XML adapter, respecting the host application's
-  # configuration. Opal always uses Oga; CRuby delegates to
-  # Lutaml::Model::Config.xml_adapter_type so that users control the adapter
-  # from a single configuration point.
+  # configuration: Lutaml::Model::Config.xml_adapter_type, so users control
+  # the adapter from a single configuration point.
   module_function
 
   def default_adapter
-    if RUBY_ENGINE == "opal"
-      :oga
-    else
-      Lutaml::Model::Config.xml_adapter_type
-    end
-  end
-
-  # True under Opal or after Mml.opal_boot!. The version files then leave
-  # model registration to lib/mml/opal.rb.
-  def opal_boot?
-    RUBY_ENGINE == "opal" || @opal_boot == true
-  end
-
-  def opal_boot!
-    @opal_boot = true
+    Lutaml::Model::Config.xml_adapter_type
   end
 
   autoload :Namespace, "mml/namespace"
