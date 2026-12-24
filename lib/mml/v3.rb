@@ -460,7 +460,6 @@ module Mml
       end
     end
 
-    # During an Opal boot, lib/mml/opal.rb calls this after its last require.
-    register_models! unless Mml.opal_boot?
+    register_models!
   end
 end

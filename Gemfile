@@ -5,7 +5,6 @@ gemspec
 
 gem "canon"
 gem "nokogiri"
-gem "opal", "~> 1.8"
 gem "ox"
 gem "pry"
 gem "rake", "~> 12.0"

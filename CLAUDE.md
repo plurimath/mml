@@ -109,7 +109,7 @@ For grouped files (e.g. `lib/mml/v3/arith.rb` defines 22 classes), each class ha
 
 ## Adapter
 
-`Mml.default_adapter` returns `:oga` under Opal, otherwise delegates to `Lutaml::Model::Config.xml_adapter_type` (defaults to `:nokogiri`). Specs pin `:nokogiri` in `spec_helper.rb`. Users can override globally via `Lutaml::Model::Config`.
+`Mml.default_adapter` delegates to `Lutaml::Model::Config.xml_adapter_type` (defaults to `:nokogiri`). Specs pin `:nokogiri` in `spec_helper.rb`. Users can override globally via `Lutaml::Model::Config`.
 
 ## Spec Structure
 

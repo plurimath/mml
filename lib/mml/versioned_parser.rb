@@ -2,9 +2,8 @@
 
 module Mml
   module VersionedParser
-    # Guards register_models! for every version. Not defined under Opal,
-    # which is single-threaded and defines Mutex only in stdlib "thread".
-    REGISTRATION_LOCK = Mutex.new unless RUBY_ENGINE == "opal"
+    # Guards register_models! for every version.
+    REGISTRATION_LOCK = Mutex.new
 
     # Runs each version's register_all_models once per process, across threads.
     def register_models!
@@ -59,8 +58,6 @@ module Mml
     private
 
     def with_registration_lock(&block)
-      return yield if RUBY_ENGINE == "opal"
-
       REGISTRATION_LOCK.synchronize(&block)
     end
 
