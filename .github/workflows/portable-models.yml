@@ -10,14 +10,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      LUTAML_MODEL_SOURCE: ${{ github.workspace }}/tmp/lutaml-model-candidate
+      LUTAML_MODEL_SOURCE: ${{ github.workspace }}/tmp/lutaml-candidate
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: lutaml/lutaml-model
+          repository: lutaml/lutaml
           ref: fd2989fd8478b1ecb2508d98fa2d66792c09c72b
-          path: tmp/lutaml-model-candidate
+          path: tmp/lutaml-candidate
           persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:

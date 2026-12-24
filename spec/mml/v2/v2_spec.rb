@@ -26,11 +26,11 @@ UNSUPPORTED_PATTERNS = [
   [/<!--.*-->/, "XML comments inside elements"],
 ].freeze
 
-# Some tests represent known issues that could be fixed with lutaml-model changes
+# Some tests represent known issues that could be fixed with lutaml changes
 PENDING_TESTS = [
   # Double-encoded entities (e.g. &amp;#x02009;) are incorrectly resolved by
-  # lutaml-model's add_text_with_entities, producing a char ref instead of literal text.
-  [/&amp;#x0/, "double-encoded entity reference (lutaml-model bug)"],
+  # lutaml's add_text_with_entities, producing a char ref instead of literal text.
+  [/&amp;#x0/, "double-encoded entity reference (lutaml bug)"],
   # Common attributes (id, class, style, xref) on leaf elements not supported in V2.
   # Container elements support them via CommonAttributes, but leaf elements (Mi, Mn, Mo, Ms, Mtext)
   # don't include CommonAttributes.

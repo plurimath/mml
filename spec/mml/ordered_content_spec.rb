@@ -3,7 +3,7 @@
 require "spec_helper"
 
 # Regression specs covering the mixed_content → ordered migration on
-# element-only content models. Under `mixed_content`, lutaml-model's
+# element-only content models. Under `mixed_content`, lutaml's
 # `each_mixed_content` yields inter-element whitespace as String children,
 # which breaks consumers that do positional indexing
 # (e.g., Plurimath's `msub_to_base` reads `children[0]` as the base).

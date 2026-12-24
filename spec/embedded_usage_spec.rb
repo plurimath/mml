@@ -8,10 +8,10 @@ RSpec.describe "embedded usage without an explicit context" do
   # Embedded MML: a consumer document (e.g. a Metanorma presentation XML
   # carrying a MathML stem) parses the subtree through its own models and
   # serializes it with bare from_xml/to_xml — no register, no Mml::Vx.parse
-  # (plurimath/mml#36). lutaml-model resolves these context-less operations
+  # (plurimath/mml#36). lutaml resolves these context-less operations
   # through the classes' declared lutaml_default_register; supported on
-  # every adapter path since lutaml-model 0.8.65
-  # (lutaml/lutaml-model#876), which is the gemspec floor.
+  # every adapter path since lutaml 0.8.65
+  # (lutaml/lutaml#876), which is the gemspec floor.
   let(:input) do
     '<math xmlns="http://www.w3.org/1998/Math/MathML">' \
       "<mmultiscripts><mi>R</mi><mn>1</mn>" \

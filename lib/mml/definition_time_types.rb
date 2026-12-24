@@ -6,7 +6,7 @@ module Mml
   # Definition-time type placeholders for the mapped element attributes.
   #
   # When a model class is defined and its XML mapping is finalized,
-  # lutaml-model validates that every mapped attribute has a usable type
+  # lutaml validates that every mapped attribute has a usable type
   # (Lutaml::Xml::Mapping#validate_mapped_attribute_types!). That validation
   # resolves each attribute's type through
   # Lutaml::Model::Config.default_register -- the :default context, which
