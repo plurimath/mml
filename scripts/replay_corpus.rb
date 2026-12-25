@@ -212,8 +212,9 @@ module MmlReplayCorpus
   end
 
   # Every model-roundtrip row of the generation, with its payload path.
-  # Append-only supersession: a row whose id has an -r2 sibling is kept
-  # for history and is superseded by that sibling; only the sibling runs.
+  # Append-only supersession: a row whose id has an -rN revision sibling is
+  # kept for history and superseded by the sibling of the highest ordinal;
+  # only that sibling runs.
   def roundtrip_rows(payloads)
     rows = payloads.flat_map do |rel, bytes|
       doc = YAML.safe_load(bytes, aliases: false)
@@ -221,14 +222,19 @@ module MmlReplayCorpus
 
       doc.fetch("cases").map { |row| [rel, row] }
     end
-    superseded = superseding_ids(rows)
-    rows.reject { |_, row| superseded.key?(row["id"]) }
+    current = superseding_ids(rows)
+    rows.select { |_, row| current.fetch(base_id(row["id"]), row["id"]) == row["id"] }
   end
 
-  # The ids superseded by their -r2 siblings, keyed by the original id.
+  # The highest revision of every revised base id, keyed by the base id.
   def superseding_ids(rows)
-    ids = rows.map { |_, row| row["id"] }.select { |id| id.include?("-r2") }
-    ids.to_h { |id| [id.sub("-r2", ""), id] }
+    matches = rows.filter_map { |_, row| row["id"].match(/\A(.*)-r(\d+)\.model-roundtrip\z/) }
+    matches.group_by { |match| match[1] }
+      .transform_values { |list| list.max_by { |match| match[2].to_i }[0] }
+  end
+
+  def base_id(id)
+    id.sub(/(?:-r\d+)?\.model-roundtrip\z/, "")
   end
 
   def decode(row, where)
