@@ -86,9 +86,10 @@ RSpec.describe "MML adapter configuration and namespace injection" do
     end
 
     it "leaves the host's adapter in charge without a choice" do
-      expect(Lutaml::Model::AdapterScope).not_to receive(:with)
+      allow(Lutaml::Model::AdapterScope).to receive(:with).and_call_original
 
       expect(Mml::V4.parse(ns_present_xml)).to be_a(Mml::V4::Math)
+      expect(Lutaml::Model::AdapterScope).not_to have_received(:with)
     end
   end
 
