@@ -81,7 +81,7 @@ module Mml
     # #adapter=. Without a choice the host's adapter applies as configured.
     def with_adapter(&block)
       chosen = chosen_adapter
-      return block.call unless chosen
+      return yield unless chosen
 
       Lutaml::Model::AdapterScope.with({ xml: chosen }, &block)
     end
