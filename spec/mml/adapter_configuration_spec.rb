@@ -28,6 +28,70 @@ RSpec.describe "MML adapter configuration and namespace injection" do
     end
   end
 
+  describe "the version's own adapter choice" do
+    let(:ns_present_xml) { "<math xmlns=\"#{namespace_uri}\"><mi>x</mi></math>" }
+    let(:namespace_uri) { "http://www.w3.org/1998/Math/MathML" }
+
+    around do |example|
+      host_adapter = Lutaml::Model::Config.xml_adapter_type
+      example.run
+    ensure
+      Mml::V3::Configuration.adapter = nil
+      Mml::V4::Configuration.adapter = nil
+      Lutaml::Model::Config.xml_adapter_type = host_adapter
+    end
+
+    it "reads the host's adapter until the version chooses its own" do
+      expect(Mml::V4::Configuration.adapter).to eq(Lutaml::Model::Config.xml_adapter_type)
+
+      Mml::V4::Configuration.adapter = :leptris
+
+      expect(Mml::V4::Configuration.adapter).to eq(:leptris)
+      expect(Mml::V3::Configuration.adapter).to eq(Lutaml::Model::Config.xml_adapter_type)
+    end
+
+    it "never writes the process-wide adapter" do
+      host_adapter = Lutaml::Model::Config.xml_adapter_type
+
+      Mml::V4::Configuration.adapter = :leptris
+
+      expect(Lutaml::Model::Config.xml_adapter_type).to eq(host_adapter)
+    end
+
+    it "parses under the chosen adapter only" do
+      Mml::V4::Configuration.adapter = :leptris
+      scopes = []
+      allow(Mml::V4::Math).to receive(:from_xml).and_wrap_original do |original, *args, **kwargs|
+        scopes << Lutaml::Model::AdapterScope.override_for(:xml)
+        original.call(*args, **kwargs)
+      end
+
+      expect(Mml::V4.parse(ns_present_xml)).to be_a(Mml::V4::Math)
+      expect(scopes).to eq([:leptris])
+      expect(Lutaml::Model::AdapterScope.override_for(:xml)).to be_nil
+    end
+
+    it "serializes under the chosen adapter only" do
+      math = Mml::V4.parse(ns_present_xml)
+      Mml::V4::Configuration.adapter = :leptris
+      scopes = []
+      allow(Lutaml::Model::AdapterScope).to receive(:with).and_wrap_original do |original, overrides, &block|
+        scopes << overrides
+        original.call(overrides, &block)
+      end
+
+      expect(math.to_xml).to include("<mi>x</mi>")
+      expect(scopes).to eq([{ xml: :leptris }])
+      expect(Lutaml::Model::AdapterScope.override_for(:xml)).to be_nil
+    end
+
+    it "leaves the host's adapter in charge without a choice" do
+      expect(Lutaml::Model::AdapterScope).not_to receive(:with)
+
+      expect(Mml::V4.parse(ns_present_xml)).to be_a(Mml::V4::Math)
+    end
+  end
+
   describe "namespace injection for namespace-free MathML" do
     let(:namespace_uri) { "http://www.w3.org/1998/Math/MathML" }
 

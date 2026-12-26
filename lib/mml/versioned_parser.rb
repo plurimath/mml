@@ -17,7 +17,9 @@ module Mml
       end
     end
 
-    # Shared parse entrypoint for versioned modules.
+    # Shared parse entrypoint for versioned modules. The parse runs under
+    # the version's chosen adapter (#Configuration.adapter=), leaving the
+    # process-wide adapter to the host application.
     def parse(input, namespace_exist: true,
               context: Mml::UNSPECIFIED_CONTEXT, register: nil)
       context_id = parse_context_id(context, register)
@@ -26,10 +28,12 @@ module Mml
         context_id,
       )
 
-      root_class.from_xml(
-        xml_input(input, namespace_exist),
-        register: context_id,
-      )
+      self::Configuration.with_adapter do
+        root_class.from_xml(
+          xml_input(input, namespace_exist),
+          register: context_id,
+        )
+      end
     end
 
     # Version modules keep their own default context id.
