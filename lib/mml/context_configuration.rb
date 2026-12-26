@@ -60,12 +60,30 @@ module Mml
       create_context(id: id) unless Lutaml::Model::GlobalContext.context(id)
     end
 
+    # The XML adapter this version's own XML work runs under: the choice
+    # made with #adapter= when there is one, else the host application's
+    # Lutaml::Model::Config.xml_adapter_type.
     def adapter
-      Lutaml::Model::Config.xml_adapter_type
+      chosen_adapter || Lutaml::Model::Config.xml_adapter_type
     end
 
+    # Choose the adapter for this version's own parsing and serialization.
+    # The choice lives on the Mml::Context of this Ractor and is applied
+    # through Lutaml::Model::AdapterScope around the work; the process-wide
+    # Lutaml::Model::Config.xml_adapter_type belongs to the host application
+    # and is never written here.
     def adapter=(adapter)
-      Lutaml::Model::Config.xml_adapter_type = adapter
+      Context.current.state(self)[:adapter] = adapter
+      Context.publish_snapshot!
+    end
+
+    # Runs a block of this version's XML work under the adapter chosen with
+    # #adapter=. Without a choice the host's adapter applies as configured.
+    def with_adapter(&block)
+      chosen = chosen_adapter
+      return block.call unless chosen
+
+      Lutaml::Model::AdapterScope.with({ xml: chosen }, &block)
     end
 
     # Convenience API for setting up model substitutions.
@@ -142,6 +160,10 @@ module Mml
 
     def registered_models
       Context.current.state(self)[:registered_models] ||= {}
+    end
+
+    def chosen_adapter
+      Context.current.state(self)[:adapter]
     end
 
     def deprecated_register_context_id
