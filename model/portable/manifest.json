@@ -2,7 +2,7 @@
   "format": "mml-portable-models/1",
   "source_repository": "https://github.com/plurimath/mml",
   "source_revision": "a88197810737e7eb809bbb5f887703a25beac3db",
-  "source_version": "2.4.14",
+  "source_version": "2.4.24",
   "framework_repository": "https://github.com/lutaml/lutaml",
   "framework_revision": "fd2989fd8478b1ecb2508d98fa2d66792c09c72b",
   "framework_status": "open candidate; not a released dependency",
@@ -19,8 +19,8 @@
     },
     "4": {
       "path": "mathml-v4.bundle.json",
-      "sha256": "1f56ed2ee2c5eccfcd4b519f3f69b945f285324d0ea74697284d39c6f1517638",
-      "bundle_checksum": "sha256:235b2ca16d2b9d45ec37c6df7d1955bd4640da049f322391980d63ab49bbe52e",
+      "sha256": "4a8c8bf2f82a346849d79ba6916b1f024b89b8f8868e029c1d26f943cbf7d6ae",
+      "bundle_checksum": "sha256:f67b3c785d5bd1beb7e15ee6eace3e165c30c35bff8f445cf531bbf544abb872",
       "models": 195,
       "root": "Mml::V4::Math@mml_v4",
       "capabilities": [
