@@ -11,3 +11,10 @@
 .rspec_status
 
 Gemfile.lock
+
+# native extension build artifacts (rake compile)
+/target/
+/ext/mml_native/target/
+/lib/mml/mml_native*.bundle
+/lib/mml/mml_native*.so
+/lib/mml/mml_native*.dll
