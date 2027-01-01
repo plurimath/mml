@@ -201,13 +201,14 @@ RSpec.describe "Mml lazy element registration" do
              '</mfrac></math>'
       Mml::V3.parse(tiny)
       before = $LOADED_FEATURES.grep(%r{/lib/mml/v3/}).size
-      result = Ractor.new(rich) do |input|
+      worker = Ractor.new(rich) do |input|
         doc = Mml::V3.parse(input)
         [doc.class.name,
          doc.mfrac_value.first.class.name,
          doc.mfrac_value.first.msqrt_value.first.class.name,
          doc.to_xml]
-      end.value
+      end
+      result = worker.respond_to?(:value) ? worker.value : worker.take
       expected = Mml::V3.parse(rich).to_xml
       puts JSON.generate(
         result: result,
