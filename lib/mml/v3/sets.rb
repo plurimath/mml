@@ -2,21 +2,11 @@
 
 module Mml
   module V3
-    class Set < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::LambdaContent
+    class Set < CommonElements
       include Base::Content::Set
     end
 
-    class Mlist < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::LambdaContent
+    class Mlist < CommonElements
       include Base::Content::List
     end
 

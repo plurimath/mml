@@ -2,66 +2,31 @@
 
 module Mml
   module V2
-    class Int < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Int < CommonElements
       include Base::Content::Int
     end
 
-    class Diff < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Diff < CommonElements
       include Base::Content::Diff
     end
 
-    class Partialdiff < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Partialdiff < CommonElements
       include Base::Content::Partialdiff
     end
 
-    class Limit < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Limit < CommonElements
       include Base::Content::Limit
     end
 
-    class Lowlimit < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Lowlimit < CommonElements
       include Base::Content::Lowlimit
     end
 
-    class Uplimit < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Uplimit < CommonElements
       include Base::Content::Uplimit
     end
 
-    class Tendsto < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Tendsto < CommonElements
       include Base::Content::Tendsto
     end
   end

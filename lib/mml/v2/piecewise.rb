@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Piecewise < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::PiecewiseContent
+    class Piecewise < CommonElements
       include Base::Content::Piecewise
     end
   end

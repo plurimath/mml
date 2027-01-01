@@ -2,12 +2,7 @@
 
 module Mml
   module V3
-    class Bind < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ApplyContent
+    class Bind < CommonElements
       include Base::Content::Bind
     end
   end

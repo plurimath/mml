@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Mlongdiv < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::StackExpression
+    class Mlongdiv < CommonElements
       include Base::Mlongdiv
       include Base::V4Attributes
 

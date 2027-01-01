@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Malignmark < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Malignmark < CommonElements
       include Base::Malignmark
     end
   end

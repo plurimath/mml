@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Merror < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::MathExpression
+    class Merror < CommonElements
       include Base::Merror
     end
   end

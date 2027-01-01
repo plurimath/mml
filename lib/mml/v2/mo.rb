@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Mo < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Mo < CommonElements
       include Base::Mo
       include Base::V3Only::OperatorAttributes
     end

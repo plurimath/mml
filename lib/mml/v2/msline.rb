@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Msline < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Msline < CommonElements
       include Base::Msline
     end
   end

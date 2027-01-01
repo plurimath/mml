@@ -2,12 +2,7 @@
 
 module Mml
   module V3
-    class Munderover < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::MathExpression
+    class Munderover < CommonElements
       include Base::Munderover
     end
   end

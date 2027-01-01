@@ -2,12 +2,7 @@
 
 module Mml
   module V3
-    class Msrow < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::MathExpressionNone
+    class Msrow < CommonElements
       include Base::Msrow
     end
   end

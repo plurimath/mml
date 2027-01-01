@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Mpadded < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::MathExpression
+    class Mpadded < CommonElements
       include Base::Mpadded
       include Base::V4Attributes
 

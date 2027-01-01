@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Mroot < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::MathExpression
+    class Mroot < CommonElements
       include Base::Mroot
     end
   end

@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Interval < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Interval < CommonElements
       include Base::Content::Interval
     end
   end

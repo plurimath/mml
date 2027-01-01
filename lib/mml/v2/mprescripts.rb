@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Mprescripts < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Mprescripts < CommonElements
       include Base::Mprescripts
     end
   end
