@@ -10,3 +10,4 @@
 Gemfile text eol=lf
 Rakefile text eol=lf
 bin/* text eol=lf
+*.rake text eol=lf
