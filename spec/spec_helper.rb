@@ -4,7 +4,20 @@ require "mml"
 require "mml/v4"
 require "rspec/matchers"
 
+module NativeHelpers
+  # Native-tier examples run wherever the magnus extension loads. With
+  # MML_REQUIRE_NATIVE=1 (set in CI) a missing extension fails instead of
+  # skipping.
+  def require_native!
+    return if Mml::Native.available?
+    raise "the Mml native extension is unavailable" if ENV["MML_REQUIRE_NATIVE"] == "1"
+
+    skip "the Mml native extension is unavailable on #{RUBY_PLATFORM}"
+  end
+end
+
 RSpec.configure do |config|
+  config.include NativeHelpers
   # Enable flags like --only-failures and --next-failure
   config.example_status_persistence_file_path = ".rspec_status"
 

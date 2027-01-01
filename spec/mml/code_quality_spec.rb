@@ -74,9 +74,13 @@ RSpec.describe "Mml code quality" do
         MML_SOURCE_BY_FILE[f].match?(/^\s*require\s+["']mml\//)
       end
 
-      expect(offenders).to be_empty,
-                           "these files require internal mml/ paths: " \
-                           "#{offenders.inspect}"
+      # The native tier's loader requires the compiled extension (the only
+      # way to load a .bundle/.so), never an internal Ruby file.
+      real_offenders = offenders - ["lib/mml/native.rb"]
+
+      expect(real_offenders).to be_empty,
+                                "these files require internal mml/ paths: " \
+                                "#{real_offenders.inspect}"
     end
   end
 

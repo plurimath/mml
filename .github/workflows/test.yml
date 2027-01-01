@@ -1,0 +1,39 @@
+name: test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rspec:
+    name: rspec (Ruby ${{ matrix.ruby }})
+    # ubuntu-22.04: the rb-sys bindgen of the Ruby 3.2 headers needs the
+    # older libclang (the parsanol-ruby CI matrix's runner).
+    runs-on: ubuntu-22.04
+    # ruby-head is the canary leg: informational.
+    continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: [ "3.2", "3.3", "3.4", "4.1", "ruby-head" ]
+    env:
+      # The native tier is the magnus extension, compiled below; fail
+      # instead of skipping the native examples if it cannot build.
+      MML_REQUIRE_NATIVE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+          cargo-cache: 'false'
+      # The native tier's extension, for the running Ruby.
+      - run: bundle exec rake compile
+      - run: bundle exec rspec
+      - run: gem build mml.gemspec
