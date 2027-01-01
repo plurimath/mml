@@ -129,17 +129,23 @@ module Mathml3SchemaContent
   end
 
   def allowed(tag)
-    return nil unless ELEMS.key?(tag)
+    node = ELEMS.dig(tag, 0)
+    return nil unless node
 
-    node = ELEMS[tag][0]
     complex_type = node.element_children.find { |c| c.name == "complexType" }
     return allowed_children(complex_type) if complex_type
 
+    allowed_from_substitution_head(node)
+  end
+
+  def allowed_from_substitution_head(node)
     head = local(node["substitutionGroup"])
     return nil unless head
-    return allowed(head) if ELEMS.key?(head)
 
-    allowed_children(COMPLEX_TYPES[head][0]) if COMPLEX_TYPES.key?(head)
+    source = ELEMS[head] || COMPLEX_TYPES[head]
+    return nil unless source
+
+    ELEMS.key?(head) ? allowed(head) : allowed_children(source[0])
   end
 
   def allowed_children(node)
@@ -210,13 +216,17 @@ RSpec.describe "Mml content models" do
   def check_class(klass, register, offenders)
     return unless klass.is_a?(Class) && klass < Lutaml::Model::Serializable
 
+    extra = unexpected_children(klass, register)
+    offenders[klass.name] = extra if extra
+  end
+
+  def unexpected_children(klass, register)
     mapping = klass.mappings_for(:xml, register)
-    allowed = mapping.root_element &&
-      allowed_children_for(mapping.root_element, register)
-    return if allowed.nil? || allowed == :any
+    allowed = allowed_children_for(mapping.root_element, register)
+    return nil if allowed.nil? || allowed == :any
 
     extra = mapping.elements(register).map { |r| r.name.to_s } - allowed
-    offenders[klass.name] = extra unless extra.empty?
+    extra.empty? ? nil : extra
   end
 
   describe "content-model constants against the MathML 3 schema" do
