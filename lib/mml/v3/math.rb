@@ -2,7 +2,12 @@
 
 module Mml
   module V3
-    class Math < CommonElements
+    class Math < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::MathRoot
       include Base::Math
       include Base::V3Common
 

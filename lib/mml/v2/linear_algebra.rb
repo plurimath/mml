@@ -2,39 +2,84 @@
 
 module Mml
   module V2
-    class Vector < CommonElements
+    class Vector < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Vector
     end
 
-    class Matrix < CommonElements
+    class Matrix < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Matrix
     end
 
-    class Matrixrow < CommonElements
+    class Matrixrow < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Matrixrow
     end
 
-    class Determinant < CommonElements
+    class Determinant < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Determinant
     end
 
-    class Transpose < CommonElements
+    class Transpose < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Transpose
     end
 
-    class Selector < CommonElements
+    class Selector < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Selector
     end
 
-    class Vectorproduct < CommonElements
+    class Vectorproduct < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Vectorproduct
     end
 
-    class Scalarproduct < CommonElements
+    class Scalarproduct < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Scalarproduct
     end
 
-    class Outerproduct < CommonElements
+    class Outerproduct < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Outerproduct
     end
   end

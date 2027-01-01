@@ -2,15 +2,15 @@
   "format": "mml-portable-models/1",
   "source_repository": "https://github.com/plurimath/mml",
   "source_revision": "a88197810737e7eb809bbb5f887703a25beac3db",
-  "source_version": "2.4.24",
+  "source_version": "2.4.25",
   "framework_repository": "https://github.com/lutaml/lutaml",
   "framework_revision": "fd2989fd8478b1ecb2508d98fa2d66792c09c72b",
   "framework_status": "open candidate; not a released dependency",
   "versions": {
     "3": {
       "path": "mathml-v3.bundle.json",
-      "sha256": "1c64e358c1fab0138814465a27bd34e15528d94f4f0a516d45f363d89db9cc0c",
-      "bundle_checksum": "sha256:5df6c61d0d898d68041c7775d3c1f87908c4434ec2671f3357bbd831267b0d31",
+      "sha256": "035b326ceb3d65e37413cf095143887229585ba70969218f7a08981133059394",
+      "bundle_checksum": "sha256:98dc83bf530b00a8dd51f97858bd119e914cea763af9e5392f711037dbb3176c",
       "models": 194,
       "root": "Mml::V3::Math@mml_v3",
       "capabilities": [
@@ -19,8 +19,8 @@
     },
     "4": {
       "path": "mathml-v4.bundle.json",
-      "sha256": "4a8c8bf2f82a346849d79ba6916b1f024b89b8f8868e029c1d26f943cbf7d6ae",
-      "bundle_checksum": "sha256:f67b3c785d5bd1beb7e15ee6eace3e165c30c35bff8f445cf531bbf544abb872",
+      "sha256": "3a2969ce6a8498036db559ce24214a3b86abe31c7ecdf41657273c188e385bae",
+      "bundle_checksum": "sha256:4cc9fe9bd6e186103fcf9db00a80febfacdec1622ed2f2b045aa937f690296fd",
       "models": 195,
       "root": "Mml::V4::Math@mml_v4",
       "capabilities": [

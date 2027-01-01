@@ -2,119 +2,259 @@
 
 module Mml
   module V2
-    class Exp < CommonElements
+    class Exp < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Exp
     end
 
-    class Ln < CommonElements
+    class Ln < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Ln
     end
 
-    class Log < CommonElements
+    class Log < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Log
     end
 
-    class Logbase < CommonElements
+    class Logbase < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Logbase
     end
 
     # Trigonometric
-    class Sin < CommonElements
+    class Sin < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Sin
     end
 
-    class Cos < CommonElements
+    class Cos < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Cos
     end
 
-    class Tan < CommonElements
+    class Tan < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Tan
     end
 
-    class Sec < CommonElements
+    class Sec < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Sec
     end
 
-    class Csc < CommonElements
+    class Csc < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Csc
     end
 
-    class Cot < CommonElements
+    class Cot < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Cot
     end
 
     # Inverse trigonometric
-    class Arcsin < CommonElements
+    class Arcsin < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arcsin
     end
 
-    class Arccos < CommonElements
+    class Arccos < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccos
     end
 
-    class Arctan < CommonElements
+    class Arctan < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arctan
     end
 
-    class Arccot < CommonElements
+    class Arccot < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccot
     end
 
-    class Arccsc < CommonElements
+    class Arccsc < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccsc
     end
 
-    class Arcsec < CommonElements
+    class Arcsec < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arcsec
     end
 
     # Hyperbolic
-    class Sinh < CommonElements
+    class Sinh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Sinh
     end
 
-    class Cosh < CommonElements
+    class Cosh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Cosh
     end
 
-    class Tanh < CommonElements
+    class Tanh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Tanh
     end
 
-    class Sech < CommonElements
+    class Sech < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Sech
     end
 
-    class Csch < CommonElements
+    class Csch < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Csch
     end
 
-    class Coth < CommonElements
+    class Coth < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Coth
     end
 
     # Inverse hyperbolic
-    class Arcsinh < CommonElements
+    class Arcsinh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arcsinh
     end
 
-    class Arccosh < CommonElements
+    class Arccosh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccosh
     end
 
-    class Arctanh < CommonElements
+    class Arctanh < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arctanh
     end
 
-    class Arccoth < CommonElements
+    class Arccoth < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccoth
     end
 
-    class Arccsch < CommonElements
+    class Arccsch < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arccsch
     end
 
-    class Arcsech < CommonElements
+    class Arcsech < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Arcsech
     end
   end

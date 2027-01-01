@@ -2,7 +2,13 @@
 
 module Mml
   module V2
-    class Reln < CommonElements
+    class Reln < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::ContentExpression
+
       xml do
         namespace Mml::Namespace
         element "reln"

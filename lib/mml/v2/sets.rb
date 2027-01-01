@@ -2,55 +2,120 @@
 
 module Mml
   module V2
-    class Set < CommonElements
+    class Set < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Set
     end
 
-    class Mlist < CommonElements
+    class Mlist < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::List
     end
 
-    class Union < CommonElements
+    class Union < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Union
     end
 
-    class Intersect < CommonElements
+    class Intersect < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Intersect
     end
 
-    class In < CommonElements
+    class In < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::In
     end
 
-    class Notin < CommonElements
+    class Notin < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Notin
     end
 
-    class Subset < CommonElements
+    class Subset < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Subset
     end
 
-    class Prsubset < CommonElements
+    class Prsubset < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Prsubset
     end
 
-    class Notsubset < CommonElements
+    class Notsubset < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Notsubset
     end
 
-    class Notprsubset < CommonElements
+    class Notprsubset < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Notprsubset
     end
 
-    class Setdiff < CommonElements
+    class Setdiff < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Setdiff
     end
 
-    class Card < CommonElements
+    class Card < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Card
     end
 
-    class Cartesianproduct < CommonElements
+    class Cartesianproduct < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Cartesianproduct
     end
   end

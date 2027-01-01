@@ -37,7 +37,12 @@ module Mml
       include Base::Content::Ident
     end
 
-    class Domainofapplication < CommonElements
+    class Domainofapplication < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v4
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Domainofapplication
     end
   end
