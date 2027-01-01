@@ -77,6 +77,15 @@ module Mml
     def initialize
       @lock = Mutex.new
       @states = {}.compare_by_identity
+      @runtime_values = {}
+    end
+
+    # A per-Ractor value that is not part of the published snapshot
+    # (a load monitor, for instance, which is not Ractor-shareable).
+    def runtime_value(key)
+      with_lock do
+        @runtime_values[key] ||= yield
+      end
     end
 
     # The per-owner state hash, keyed by the owning module (a version module

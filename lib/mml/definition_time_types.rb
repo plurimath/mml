@@ -63,7 +63,7 @@ module Mml
         # window is equivalent. The epoch bump invalidates negative
         # lookups cached for this name before the placeholder appeared.
         types[key] = ElementPlaceholder
-        Lutaml::Model::RegistrationEpoch.bump!(key)
+        bump_epoch(key)
         added << key
       end
 
@@ -86,6 +86,15 @@ module Mml
       return unless defined?(global_context.publish_snapshot!)
 
       global_context.publish_snapshot!
+    end
+
+    # Invalidates negative type-resolution cache entries for +key+ when
+    # this lutaml carries the per-name registration epoch; older lutaml
+    # does not cache failed resolutions.
+    def bump_epoch(key)
+      return unless defined?(Lutaml::Model::RegistrationEpoch)
+
+      Lutaml::Model::RegistrationEpoch.bump!(key)
     end
 
     def default_context

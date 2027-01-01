@@ -15,8 +15,6 @@ module Mml
   # placeholder window so the class's definition-time validation does not
   # pay the UnknownTypeError storm.
   module LazyElements
-    RESOLVED_SLOT = :mml_deferred_resolved
-
     class << self
       # Build the deferred stand-in for one version element.
       def build(version_module, id, constant_name)
@@ -30,11 +28,9 @@ module Mml
         value.is_a?(Class) && value.singleton_class.include?(DeferredClass)
       end
 
-      # The element ids of a version, cached per Ractor.
+      # The element ids of a version.
       def element_ids(version_module)
-        cache = Lutaml::Context.current.fetch(:mml_deferred_element_ids) { {} }
-        cache[version_module] ||= version_module::MODEL_REGISTRATIONS
-          .map(&:first).freeze
+        version_module::MODEL_REGISTRATIONS.map(&:first)
       end
 
       # Serializes the placeholder window and class load of one element
@@ -44,9 +40,14 @@ module Mml
       # Per-Ractor, so a worker builds its own (a shared Mutex is not
       # Ractor-shareable).
       def load_lock
-        Lutaml::Context.runtime.fetch(:mml_lazy_element_load_lock) do
+        Mml::Context.current.runtime_value(:lazy_element_load_lock) do
           Monitor.new
         end
+      end
+
+      # Per-Ractor cache of deferred type -> real class.
+      def resolved_cache
+        Mml::Context.current.state(self)[:resolved_lazy] ||= {}
       end
     end
 
@@ -58,7 +59,7 @@ module Mml
         entries.each do |id, klass|
           key = id.to_sym
           @types[key] = klass
-          Lutaml::Model::RegistrationEpoch.bump!(key)
+          bump_epoch(key)
         end
         Lutaml::Model::GlobalContext.publish_snapshot! if
           defined?(Lutaml::Model::GlobalContext.publish_snapshot!)
@@ -77,6 +78,17 @@ module Mml
         return value unless value.is_a?(Proc)
 
         @types[key] = value.call
+      end
+
+      private
+
+      # Invalidates negative type-resolution cache entries for +key+ when
+      # this lutaml carries the per-name registration epoch; older lutaml
+      # does not cache failed resolutions.
+      def bump_epoch(key)
+        return unless defined?(Lutaml::Model::RegistrationEpoch)
+
+        Lutaml::Model::RegistrationEpoch.bump!(key)
       end
     end
 
@@ -123,9 +135,7 @@ module Mml
       # Load the real class (once per Ractor) inside the definition-time
       # placeholder window and return it.
       def resolve_lazy!
-        cache = Lutaml::Context.current.fetch(RESOLVED_SLOT) do
-          {}.compare_by_identity
-        end
+        cache = LazyElements.resolved_cache
         cached = cache[self]
         return cached if cached
 
