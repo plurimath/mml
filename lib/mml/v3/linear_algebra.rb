@@ -2,15 +2,30 @@
 
 module Mml
   module V3
-    class Vector < CommonElements
+    class Vector < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Vector
     end
 
-    class Matrix < CommonElements
+    class Matrix < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Matrix
     end
 
-    class Matrixrow < CommonElements
+    class Matrixrow < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::LambdaContent
       include Base::Content::Matrixrow
     end
 

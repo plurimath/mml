@@ -26,7 +26,12 @@ module Mml
       include Base::Content::Log
     end
 
-    class Logbase < CommonElements
+    class Logbase < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Logbase
     end
 

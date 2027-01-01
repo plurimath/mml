@@ -2,7 +2,12 @@
 
 module Mml
   module V2
-    class Apply < CommonElements
+    class Apply < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::ApplyContent
       include Base::Content::Apply
     end
   end

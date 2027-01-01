@@ -2,7 +2,12 @@
 
 module Mml
   module V3
-    class Msgroup < CommonElements
+    class Msgroup < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::StackExpression
       include Base::Msgroup
     end
   end

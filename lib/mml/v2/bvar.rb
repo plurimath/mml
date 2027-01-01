@@ -2,7 +2,12 @@
 
 module Mml
   module V2
-    class Bvar < CommonElements
+    class Bvar < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v2
+      end
+
+      include Base::ContentModels::BvarContent
       include Base::Content::Bvar
     end
   end

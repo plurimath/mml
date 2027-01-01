@@ -2,7 +2,12 @@
 
 module Mml
   module V3
-    class Mmultiscripts < CommonElements
+    class Mmultiscripts < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::MathExpressionNone
       include Base::Mmultiscripts
     end
   end

@@ -2,7 +2,12 @@
 
 module Mml
   module V4
-    class Mtd < CommonElements
+    class Mtd < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v4
+      end
+
+      include Base::ContentModels::MathExpression
       include Base::Mtd
       include Base::V4Attributes
 

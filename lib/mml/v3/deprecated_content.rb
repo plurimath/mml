@@ -3,19 +3,39 @@
 module Mml
   module V3
     # Fn represents a function applied to arguments (MathML 2 compatibility).
-    class Fn < CommonElements
+    class Fn < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Fn
     end
 
-    class Reln < CommonElements
+    class Reln < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Reln
     end
 
-    class Declare < CommonElements
+    class Declare < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::ContentExpression
       include Base::Content::Declare
     end
 
-    class Share < CommonElements
+    class Share < Lutaml::Model::Serializable
+      def self.lutaml_default_register
+        :mml_v3
+      end
+
+      include Base::ContentModels::NoChildren
       include Base::Content::Share
     end
   end
