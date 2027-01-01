@@ -52,11 +52,19 @@ module Mml
       added = []
       return yield unless registry
 
+      types = registry.types
       ids.each do |id|
-        next if registry.registered?(id)
+        key = id.to_sym
+        next if types.key?(key)
 
-        registry.register(id, ElementPlaceholder)
-        added << id
+        # Fill the registry directly: TypeRegistry#register republishes
+        # the global snapshot per entry, and this window runs for every
+        # on-demand element class load. One publish at the end of the
+        # window is equivalent. The epoch bump invalidates negative
+        # lookups cached for this name before the placeholder appeared.
+        types[key] = ElementPlaceholder
+        Lutaml::Model::RegistrationEpoch.bump!(key)
+        added << key
       end
 
       yield

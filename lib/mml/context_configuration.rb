@@ -34,7 +34,18 @@ module Mml
     # Explicitly rebuild the built-in version context.
     def populate_context!
       Lutaml::Model::GlobalContext.unregister_context(context_id) if context
-      register_models_in(base_type_context)
+      base_type_context
+    end
+
+    # Register a batch of models for this version and rebuild the built-in
+    # context once. The version modules register their element ids as lazy
+    # element types through this method: one context rebuild and one
+    # snapshot publish instead of one per element.
+    def register_lazy_models(registrations)
+      registered_models.merge!(registrations)
+      populate_context!
+      Context.publish_snapshot!
+      registrations
     end
 
     # Register a model now and remember it for later rebuilds.
@@ -137,19 +148,18 @@ module Mml
     def base_type_context
       create_type_context(
         id: context_id,
-        registry: Lutaml::Model::TypeRegistry.new,
+        registry: populated_registry,
         fallback_to: [:default],
       )
     end
 
-    def register_models_in(type_context)
-      registered_models.each do |model_id, klass|
-        type_context.registry.register(model_id, klass)
-        clear_cache(klass)
+    def populated_registry
+      registry = LazyElements::Registry.new
+      registry.bulk_register(registered_models)
+      registered_models.each_value do |klass|
+        clear_cache(klass) unless LazyElements.deferred?(klass)
       end
-
-      Lutaml::Model::GlobalContext.clear_caches
-      type_context
+      registry
     end
 
     def normalize_fallbacks(fallback_to)

@@ -99,6 +99,8 @@ RSpec.describe Mml::DefinitionTimeTypes do
     it "does not raise UnknownTypeError while the models load" do
       # Model classes load once per process, so observe the load in a fresh
       # process: count every type resolution that raises UnknownTypeError.
+      # Each element class loads on demand through its lazy registration;
+      # force every one of them, as a document touching all elements would.
       script = <<~RUBY
         require "mml"
 
@@ -121,9 +123,12 @@ RSpec.describe Mml::DefinitionTimeTypes do
           end
         end
 
-        Mml::V2
-        Mml::V3
-        Mml::V4
+        [Mml::V2, Mml::V3, Mml::V4].each do |version|
+          version::MODEL_REGISTRATIONS.each do |id, _constant_name|
+            type = version::Configuration.context.registry.lookup(id)
+            type.resolve_lazy! if type.respond_to?(:resolve_lazy!)
+          end
+        end
 
         puts "resolve_calls=\#{$resolve_calls}"
         puts "unknown_type_errors=\#{$unknown_type_errors}"
@@ -141,9 +146,10 @@ RSpec.describe Mml::DefinitionTimeTypes do
     end
 
     it "leaves no placeholder entries in the default context" do
-      Mml::V2
-      Mml::V3
-      Mml::V4
+      [Mml::V2, Mml::V3, Mml::V4].each do |version|
+        type = version::Configuration.context.registry.lookup(:mi)
+        type.resolve_lazy! if type.respond_to?(:resolve_lazy!)
+      end
 
       expect(default_registry.registered?(:mi)).to be(false)
       expect(default_registry.registered?(:"annotation-xml")).to be(false)

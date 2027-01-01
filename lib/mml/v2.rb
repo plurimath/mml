@@ -435,14 +435,15 @@ module Mml
                                           %i[momentabout Momentabout],
                                         ])
 
-    # Registers every element class with this version's Configuration.
+    # Registers every element id with this version's Configuration as a
+    # lazy element type: the element class itself loads on first use.
     # Call it through register_models!, which runs it once per process.
     def self.register_all_models
-      DefinitionTimeTypes.with_element_placeholders(MODEL_REGISTRATIONS.map(&:first)) do
-        MODEL_REGISTRATIONS.each do |id, constant_name|
-          Configuration.register_model(const_get(constant_name, false), id: id)
-        end
-      end
+      Configuration.register_lazy_models(
+        MODEL_REGISTRATIONS.to_h do |id, constant_name|
+          [id, LazyElements.build(self, id, constant_name)]
+        end,
+      )
     end
 
     register_models!
