@@ -64,8 +64,11 @@ RSpec.describe "Mml lazy element registration" do
 
     result = JSON.parse(out)
     expect(result["klass"]).to eq("Mml::V3::Math")
+    # Math includes its schema content model (Base::ContentModels::MathRoot)
+    # rather than inheriting CommonElements (mml#106), so common_elements.rb
+    # is not loaded with it.
     expect(result["files"]).to eq(
-      %w[common_elements.rb configuration.rb math.rb],
+      %w[configuration.rb math.rb],
     )
   end
 
@@ -106,7 +109,7 @@ RSpec.describe "Mml lazy element registration" do
     expect(result["child"]).to eq("Mml::V3::Mi")
     expect(result["round_trip"]).to be(true)
     expect(result["files"]).to eq(
-      %w[common_elements.rb configuration.rb math.rb mi.rb],
+      %w[configuration.rb math.rb mi.rb],
     )
   end
 
@@ -246,7 +249,7 @@ RSpec.describe "Mml lazy element registration" do
     expect(result["result"].first(3)).to eq(
       ["Mml::V3::Math", "Mml::V3::Mfrac", "Mml::V3::Msqrt"],
     )
-    expect(result["before_files"]).to eq(4)
+    expect(result["before_files"]).to eq(3)
   end
 
   it "loads every V3 element class through its lazy registration" do
