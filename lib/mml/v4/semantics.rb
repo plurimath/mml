@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Semantics < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::SemanticsContent
+    class Semantics < CommonElements
       include Base::Semantics
       include Base::V4Attributes
 

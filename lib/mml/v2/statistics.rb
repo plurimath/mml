@@ -50,12 +50,7 @@ module Mml
       include Base::Content::Moment
     end
 
-    class Momentabout < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Momentabout < CommonElements
       include Base::Content::Momentabout
     end
   end

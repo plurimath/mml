@@ -2,12 +2,7 @@
 
 module Mml
   module V3
-    class Mstyle < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::MathExpression
+    class Mstyle < CommonElements
       include Base::Mstyle
       include Base::V3Common
       include Base::DeprecatedFontAttributes

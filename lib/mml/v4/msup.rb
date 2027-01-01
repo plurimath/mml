@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Msup < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::MathExpression
+    class Msup < CommonElements
       include Base::Msup
       include Base::V4Attributes
 

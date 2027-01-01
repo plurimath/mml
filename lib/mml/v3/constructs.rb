@@ -2,93 +2,43 @@
 
 module Mml
   module V3
-    class Bvar < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::BvarContent
+    class Bvar < CommonElements
       include Base::Content::Bvar
     end
 
-    class Condition < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Condition < CommonElements
       include Base::Content::Condition
     end
 
-    class Interval < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Interval < CommonElements
       include Base::Content::Interval
     end
 
-    class Lambda < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::LambdaContent
+    class Lambda < CommonElements
       include Base::Content::Lambda
     end
 
-    class Inverse < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::NoChildren
+    class Inverse < CommonElements
       include Base::Content::Inverse
     end
 
-    class Degree < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Degree < CommonElements
       include Base::Content::Degree
     end
 
-    class Piecewise < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::PiecewiseContent
+    class Piecewise < CommonElements
       include Base::Content::Piecewise
     end
 
-    class Piece < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Piece < CommonElements
       include Base::Content::Piece
     end
 
-    class Otherwise < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Otherwise < CommonElements
       include Base::Content::Otherwise
     end
 
-    class Sep < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::NoChildren
+    class Sep < CommonElements
       include Base::Content::Sep
     end
   end

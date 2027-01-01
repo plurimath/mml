@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Degree < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Degree < CommonElements
       include Base::Content::Degree
     end
   end

@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Mscarries < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::MathExpressionNoneCarry
+    class Mscarries < CommonElements
       include Base::Mscarries
       include Base::V4Attributes
 

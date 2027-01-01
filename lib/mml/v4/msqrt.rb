@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Msqrt < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::MathExpression
+    class Msqrt < CommonElements
       include Base::Msqrt
       include Base::V4Attributes
 

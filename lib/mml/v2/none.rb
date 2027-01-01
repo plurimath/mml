@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class None < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class None < CommonElements
       include Base::None
     end
   end

@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Mstack < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::StackExpression
+    class Mstack < CommonElements
       include Base::Mstack
     end
   end

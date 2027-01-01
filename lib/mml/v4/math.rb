@@ -2,12 +2,7 @@
 
 module Mml
   module V4
-    class Math < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v4
-      end
-
-      include Base::ContentModels::MathRoot
+    class Math < CommonElements
       include Base::Math
       include Base::V3Common
       include Base::V4Attributes

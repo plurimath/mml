@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Mglyph < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Mglyph < CommonElements
       include Base::Mglyph
     end
   end

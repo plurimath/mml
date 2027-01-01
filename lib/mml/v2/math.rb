@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Math < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::MathRoot
+    class Math < CommonElements
       include Base::Math
 
       # This version's chosen adapter (Configuration.adapter=) applies to its

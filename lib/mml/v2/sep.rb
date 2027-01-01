@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Sep < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::NoChildren
+    class Sep < CommonElements
       include Base::Content::Sep
     end
   end

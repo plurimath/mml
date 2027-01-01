@@ -392,8 +392,7 @@ Shared attributes and mappings live in `Base::` modules (`lib/mml/base/`).
 V3 and V4 classes include these modules independently — no cross-version inheritance.
 
 * *Leaf elements*: inherit `Lutaml::Model::Serializable`, include `Base::ElementName`
-* *Container elements*: inherit `Lutaml::Model::Serializable`, include a
-  `Base::ContentModels::*` module (the schema content model) and `Base::ElementName`
+* *Container elements*: inherit `CommonElements`, include `Base::ElementName`
 
 Each element self-registers in its version's built-in `GlobalContext` context.
 
@@ -424,47 +423,18 @@ class V4::Mi < Lutaml::Model::Serializable
 end
 
 # V3 container
-class V3::Mrow < Lutaml::Model::Serializable
-  def self.lutaml_default_register
-    :mml_v3
-  end
-
-  include Base::ContentModels::MathExpression
+class V3::Mrow < CommonElements
   include Base::Mrow
 end
 ----
 
-=== Content models and CommonElements
+=== CommonElements
 
-Every MathML element admits only the child elements its schema content model
-allows. An element class includes the `Base::ContentModels::*` module named after
-its schema content model (`lib/mml/base/content_models.rb`), which defines the
-`#{tag}_value` collection attributes and `map_element` rules for those children
-only. Attribute types use symbols (e.g., `:mi`, `:mfrac`) resolved through
-`Lutaml::Model::GlobalContext`.
+Container elements inherit `CommonElements`, which defines `#{tag}_value` collection
+attributes for all supported child elements. Attribute types use symbols (e.g., `:mi`,
+`:mfrac`) resolved through `Lutaml::Model::GlobalContext`.
 
-The models are derived from the W3C schemas shipped in `schemas/`
-(`schemas/mathml3/*.xsd` for V2/V3, `schemas/mathml4/*.rnc` for V4):
-
-* `MathExpression` (presentation + content + `semantics`): `Math`, `Mrow`, `Mfrac`,
-  `Msqrt`, `Mroot`, `Mstyle`, `Merror`, `Mpadded`, `Mphantom`, `Mfenced`, `Menclose`,
-  `Msub`, `Msup`, `Msubsup`, `Munder`, `Mover`, `Munderover`, `Maction`, `Mtd`
-* `ContentExpression` (`ContExp`), `ApplyContent`, `LambdaContent`, `BvarContent`,
-  `PiecewiseContent`: the content constructs
-* `MathExpressionNone`, `MathExpressionNoneCarry`, `StackExpression`: the
-  `mmultiscripts` and elementary-school stack family
-* `SemanticsContent`: `Semantics` (MathExpression plus annotations)
-* `NoChildren`: elements with no child elements in the schema
-* `MathRoot`: `Math` (MathExpression plus the `mglyph` and `msgroup` children the
-  gem's own specs place directly under `math`)
-
-Token elements (`Mi`, `Mn`, `Mo`, `Ms`, `Mtext`) are true mixed content and declare
-their inline children in their own `Base::` modules.
-
-`Mml::CommonElements` (and the versioned `Mml::V*::CommonElements`) keeps the union
-declaration — `#{tag}_value` attributes for all supported child elements — as a base
-for direct subclasses; the element classes no longer inherit it. V4's
-`CommonElements` extends the union with the `<a>` hyperlink element.
+V4's `CommonElements` extends the base with the `<a>` hyperlink element.
 
 === Context and type resolution
 

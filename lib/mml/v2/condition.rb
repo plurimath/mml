@@ -2,12 +2,7 @@
 
 module Mml
   module V2
-    class Condition < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v2
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Condition < CommonElements
       include Base::Content::Condition
     end
   end

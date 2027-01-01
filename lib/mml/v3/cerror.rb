@@ -2,12 +2,7 @@
 
 module Mml
   module V3
-    class Cerror < Lutaml::Model::Serializable
-      def self.lutaml_default_register
-        :mml_v3
-      end
-
-      include Base::ContentModels::ContentExpression
+    class Cerror < CommonElements
       include Base::Content::Cerror
     end
   end
