@@ -18,6 +18,11 @@ RSpec.describe "Mml lazy element registration" do
     stdout
   end
 
+  def skip_unless_lazy
+    skip "lazy registration requires Ruby >= 3.4 (worker Ractor autoload)" unless
+      Mml::LazyElements.worker_autoload?
+  end
+
   def version_files(version)
     run_ruby(<<~RUBY)
       require "mml"
@@ -31,11 +36,21 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads no element classes when a version module loads" do
+    skip_unless_lazy
     files = JSON.parse(version_files("3"))
     expect(files).to eq(["configuration.rb"])
   end
 
+  it "registers element classes eagerly where workers cannot autoload" do
+    skip "only applies where a worker Ractor cannot autoload" if
+      Mml::LazyElements.worker_autoload?
+
+    files = JSON.parse(version_files("3"))
+    expect(files).to include("math.rb", "mrow.rb", "arith.rb", "calculus.rb")
+  end
+
   it "loads only its own class file when an element class is referenced" do
+    skip_unless_lazy
     out = run_ruby(<<~RUBY)
       require "mml"
       require "json"
@@ -55,6 +70,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads no element classes when the built-in context is rebuilt" do
+    skip_unless_lazy
     files = JSON.parse(run_ruby(<<~RUBY))
       require "mml"
       require "json"
@@ -69,6 +85,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads only the classes a small document references" do
+    skip_unless_lazy
     out = run_ruby(<<~RUBY)
       require "mml"
       require "json"
@@ -94,6 +111,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads only referenced classes for every version" do
+    skip_unless_lazy
     {
       2 => "Mml::V2::Mi",
       3 => "Mml::V3::Mi",
@@ -122,6 +140,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads the element classes a larger document references, and no others" do
+    skip_unless_lazy
     out = run_ruby(<<~RUBY)
       require "mml"
       require "json"
@@ -160,6 +179,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "resolves a lazy element type to its real class on first use" do
+    skip_unless_lazy
     out = run_ruby(<<~RUBY)
       require "mml"
       require "json"
@@ -189,6 +209,7 @@ RSpec.describe "Mml lazy element registration" do
   end
 
   it "loads fresh element classes inside a worker Ractor" do
+    skip_unless_lazy
     out = run_ruby(<<~RUBY)
       require "mml"
       require "json"

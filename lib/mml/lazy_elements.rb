@@ -15,6 +15,18 @@ module Mml
   # placeholder window so the class's definition-time validation does not
   # pay the UnknownTypeError storm.
   module LazyElements
+    # Whether a worker Ractor may load an element class on demand.
+    # Ruby 3.4 allows autoload from a non-main Ractor; earlier Rubies
+    # raise Ractor::UnsafeError. Engines without Ractor have no worker
+    # to serve.
+    WORKER_AUTOLOAD = if defined?(Ractor)
+                        version = RUBY_VERSION.split(".").map(&:to_i)
+                        version[0] > 3 ||
+                          (version[0] == 3 && version[1] >= 4)
+                      else
+                        true
+                      end
+
     class << self
       # Build the deferred stand-in for one version element.
       def build(version_module, id, constant_name)
@@ -48,6 +60,21 @@ module Mml
       # Per-Ractor cache of deferred type -> real class.
       def resolved_cache
         Mml::Context.current.state(self)[:resolved_lazy] ||= {}
+      end
+
+      def worker_autoload?
+        WORKER_AUTOLOAD
+      end
+
+      # Resolve every registered element id now. Where a worker Ractor
+      # cannot autoload (Ruby < 3.4), the version modules use this to
+      # keep eager registration and the Ractor contract intact.
+      def preload!(version_module)
+        registry = version_module::Configuration.context.registry
+        element_ids(version_module).each do |id|
+          type = registry.lookup(id)
+          type.resolve_lazy! if deferred?(type)
+        end
       end
     end
 

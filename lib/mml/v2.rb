@@ -444,6 +444,9 @@ module Mml
           [id, LazyElements.build(self, id, constant_name)]
         end,
       )
+      # Ruby < 3.4 cannot autoload from a worker Ractor: keep the
+      # pre-lazy eager registration there.
+      LazyElements.preload!(self) unless LazyElements.worker_autoload?
     end
 
     register_models!
