@@ -25,10 +25,11 @@ namespace :spec do
   task prepare: %i[preprocess_fixtures validate_cleaned_fixtures]
 end
 
-# The native tier's extension: built for the running Ruby into lib/mml
-# (rakelib/compile.rake). A no-op when no Rust toolchain is installed
-# (extconf emits a stub Makefile); the pure-Ruby lutaml model serves.
-task default: %i[compile spec rubocop]
+# The default task stays on the pure-Ruby suite (the Cimas rake workflow
+# runs `bundle exec rake` on runners without the Rust setup); the native
+# extension's `compile` task (rakelib/compile.rake) builds for the running
+# Ruby into lib/mml and is a no-op without a Rust toolchain.
+task default: %i[spec rubocop]
 
 namespace :gem do
   desc "Build source gem (compile on install)"
