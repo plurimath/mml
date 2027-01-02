@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Regenerate the complete versioned graphs through the upstream API
         run: bundle exec ruby scripts/export_portable_models.rb "$RUNNER_TEMP/portable-models"
